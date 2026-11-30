@@ -299,47 +299,55 @@ function PlatformPage() {
               py: { xs: 6, md: 8 },
               color: 'white',
               display: 'flex',
-              flexDirection: 'column',
+              flexDirection: { xs: 'column', lg: 'row' },
               alignItems: 'center',
-              gap: 5,
-              textAlign: 'center'
+              justifyContent: 'space-between',
+              gap: { xs: 5, lg: 8 }
             }}
           >
             <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/10" />
             <div className="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-white/10" />
 
-            <div className="relative grid w-full max-w-[900px] gap-6 grid-cols-1 md:grid-cols-3">
+            {/* Bên trái: lời kêu gọi */}
+            <div className="relative flex flex-col items-center lg:items-start text-center lg:text-left gap-4 max-w-[460px]">
+              <div className="md:text-[34px] text-[26px] leading-tight font-semibold">Sẵn sàng làm việc nhẹ nhàng hơn?</div>
+              <div className="text-[16px] text-white/80">Tạo tài khoản miễn phí, không cần thẻ thanh toán.</div>
+              <motion.div className="pt-2" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
+                <Button
+                  endIcon={<ArrowForwardIcon />}
+                  sx={{
+                    px: 4,
+                    height: '52px',
+                    fontSize: '17px',
+                    fontWeight: 600,
+                    textTransform: 'none',
+                    borderRadius: '99px',
+                    color: '#6161FF',
+                    bgcolor: '#FFFFFF',
+                    boxShadow: '0 12px 30px -10px rgba(0, 0, 0, 0.35)',
+                    '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
+                    '&:hover': { bgcolor: '#FFFFFF' },
+                    '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' }
+                  }}
+                  onClick={() => navigate('/sign-up')}
+                >
+                  Đăng ký ngay
+                </Button>
+              </motion.div>
+            </div>
+
+            {/* Bên phải: con số */}
+            <div className="relative grid w-full lg:w-auto gap-4 grid-cols-1 sm:grid-cols-3">
               {page.numbers.map((item) => (
-                <div key={item.label}>
-                  <div className="text-[40px] font-bold leading-tight">{item.value}</div>
-                  <div className="text-[15px] text-white/80">{item.label}</div>
+                <div
+                  key={item.label}
+                  className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm px-6 py-5 text-center lg:min-w-[170px]"
+                >
+                  <div className="text-[34px] font-bold leading-tight">{item.value}</div>
+                  <div className="text-[14px] text-white/80 pt-1">{item.label}</div>
                 </div>
               ))}
             </div>
-
-            <div className="relative md:text-[32px] text-[24px] font-semibold">Sẵn sàng làm việc nhẹ nhàng hơn?</div>
-            <motion.div className="relative" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
-              <Button
-                endIcon={<ArrowForwardIcon />}
-                sx={{
-                  px: 4,
-                  height: '52px',
-                  fontSize: '17px',
-                  fontWeight: 600,
-                  textTransform: 'none',
-                  borderRadius: '99px',
-                  color: '#6161FF',
-                  bgcolor: '#FFFFFF',
-                  boxShadow: '0 12px 30px -10px rgba(0, 0, 0, 0.35)',
-                  '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
-                  '&:hover': { bgcolor: '#FFFFFF' },
-                  '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' }
-                }}
-                onClick={() => navigate('/sign-up')}
-              >
-                Đăng ký ngay
-              </Button>
-            </motion.div>
           </Box>
         </motion.div>
       </Box>
