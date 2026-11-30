@@ -142,7 +142,7 @@ function CardArrow() {
           // Băng thẻ tràn rộng nhưng dừng ở 1600px trên màn siêu rộng
           px: { lg: gutter(32, 1600) },
           position: 'relative',
-          '& .slick-list': { margin: '0 -10px' },
+          '& .slick-list': { margin: 0 },
           '& .slick-slide': {
             padding: '0 10px',
             boxSizing: 'border-box',
