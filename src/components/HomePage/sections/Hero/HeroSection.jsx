@@ -2,7 +2,7 @@ import { Box, Button } from '@mui/material'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const ease = [0.22, 1, 0.36, 1]
 const TITLE = 'Mạnh mẽ và linh hoạt'.split(' ')
@@ -27,7 +27,7 @@ function HeroSection() {
         borderRadius: '28px',
         minHeight: { xs: '420px', md: '520px' },
         m: { xs: 2, md: 4 },
-        mx: { lg: gutter(32) },
+        mx: EDGE_X,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

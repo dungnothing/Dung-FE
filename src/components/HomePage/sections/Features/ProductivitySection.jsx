@@ -12,7 +12,7 @@ import { fadeUpVariants, fadeLeftVariants, fadeRightVariants, scrollViewport } f
 import box from '~/assets/image-main/box.png'
 import table from '~/assets/image-main/table.png'
 import planner from '~/assets/image-main/planner.png'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const tabContent = [
   {
@@ -76,7 +76,7 @@ function Table() {
         height: 'auto',
         display: 'flex',
         flexDirection: 'column',
-        px: { xs: 4, md: 10, lg: gutter(200) },
+        px: EDGE_X,
         py: { xs: 3, md: 6, lg: 10 },
         gap: 3,
         color: 'black',

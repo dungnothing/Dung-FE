@@ -6,7 +6,7 @@ import NavMenu from './Navigation/NavMenu'
 import { ButtonStyle } from '~/styles/ButtonStyle'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Brand from '~/assets/image-app/brand.png'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 // Nút menu trên header: giữ màu tím khi menu đang mở
 const navButtonSx = (active) => ({
@@ -68,7 +68,7 @@ function Header({ setIsChoice, onTopRef }) {
           alignItems: 'center',
           justifyContent: 'space-between',
           py: 1,
-          px: { xs: 2, md: 8, lg: gutter(80) },
+          px: EDGE_X,
           maxHeight: '105px',
           width: '100%',
           backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.8)' : '#fff',

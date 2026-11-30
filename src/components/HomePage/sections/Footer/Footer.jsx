@@ -15,6 +15,7 @@ import {
 } from '~/helpers/hooks/useScrollAnimation'
 import AppStore from '~/assets/image-app/appstore.png'
 import Brand from '~/assets/image-app/brand.png'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const footerData = {
   columns: [
@@ -119,7 +120,7 @@ export default function Footer({ isChoice }) {
         display: 'flex',
         flexDirection: 'column',
         background: 'linear-gradient(180deg, #F6F7FB 0%, #EEF0FF 100%)',
-        px: { xs: 3, md: 6, lg: 10 },
+        px: EDGE_X,
         pt: { xs: 5, md: 8 },
         pb: { xs: 4, md: 6 },
         gap: 4,

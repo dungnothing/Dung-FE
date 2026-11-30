@@ -10,7 +10,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const cardData = [
   {
@@ -92,9 +92,6 @@ const settings = {
   ]
 }
 
-// Mép trái/phải của khung nội dung, trùng với các section khác
-const edge = { xs: '16px', md: '32px', lg: gutter(32) }
-
 // Nút mũi tên trắng nổi
 const arrowButtonSx = {
   bgcolor: '#FFFFFF',
@@ -117,7 +114,7 @@ function CardArrow() {
         sx={{
           width: '100%',
           py: 4,
-          px: edge,
+          px: EDGE_X,
           position: 'relative',
           '& .slick-slide': {
             padding: '0 10px',
@@ -256,7 +253,7 @@ function CardArrow() {
             ...arrowButtonSx,
             position: 'absolute',
             top: 'calc(50% - 12px)',
-            left: edge,
+            left: EDGE_X,
             transform: 'translate(-50%, -50%)',
             zIndex: 2,
             '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(-50%, -50%) scale(1.1)' }
@@ -270,7 +267,7 @@ function CardArrow() {
             ...arrowButtonSx,
             position: 'absolute',
             top: 'calc(50% - 12px)',
-            right: edge,
+            right: EDGE_X,
             transform: 'translate(50%, -50%)',
             zIndex: 2,
             '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(50%, -50%) scale(1.1)' }

@@ -3,6 +3,7 @@ import Header from '../sections/Header/Header'
 import Footer from '../sections/Footer/Footer'
 import { useState, useRef, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { EDGE_X } from './gutter'
 
 function HomeLayout() {
   const [isChoice, setIsChoice] = useState(false)
@@ -26,7 +27,7 @@ function HomeLayout() {
     >
       <Header setIsChoice={setIsChoice} onTopRef={onTopRef} />
       <Outlet context={isChoice} />
-      <Divider sx={{ mt: 10, mr: 4, ml: 4 }} />
+      <Divider sx={{ mt: 10, mx: EDGE_X }} />
       <Footer isChoice={isChoice} />
     </Box>
   )

@@ -12,7 +12,7 @@ import {
 } from '~/helpers/hooks/useScrollAnimation'
 import { IntegrationsVisual, OrbitVisual } from './PlatformVisuals'
 import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const numbers = [
   { value: '50+', label: 'ứng dụng' },
@@ -43,7 +43,7 @@ function IntegrationsPage() {
           border: '1px solid #ECEEFB',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
-          mx: { lg: gutter(32) },
+          mx: EDGE_X,
           px: { xs: 2, md: 6, lg: 10 },
           py: { xs: 6, md: 10 },
           display: 'flex',
@@ -117,7 +117,7 @@ function IntegrationsPage() {
       </Box>
 
       {/* Thư viện ứng dụng có bộ lọc */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 6, md: 10 }, bgcolor: '#FAFAFE' }}>
+      <Box sx={{ px: EDGE_X, py: { xs: 6, md: 10 }, bgcolor: '#FAFAFE' }}>
         <motion.div
           className="text-center pb-8"
           variants={fadeUpVariants}
@@ -138,7 +138,7 @@ function IntegrationsPage() {
       {/* Tính năng dạng danh sách tích */}
       <Box
         sx={{
-          px: { xs: 2, md: 6, lg: gutter(96) },
+          px: EDGE_X,
           py: { xs: 8, md: 12 },
           display: 'flex',
           flexDirection: { xs: 'column', lg: 'row' },
@@ -183,7 +183,7 @@ function IntegrationsPage() {
       </Box>
 
       {/* CTA sáng, viền nét đứt */}
-      <Box sx={{ px: { xs: 2, md: 4, lg: gutter(32) } }}>
+      <Box sx={{ px: EDGE_X }}>
         <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
           <Box
             sx={{

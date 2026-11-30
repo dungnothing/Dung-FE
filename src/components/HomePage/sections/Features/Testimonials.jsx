@@ -8,7 +8,7 @@ import TestimonialSlide from './TestimonialSlide'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const testimonials = [
   {
@@ -69,7 +69,7 @@ function NoiPhet() {
       <Box
         sx={{
           width: 'full',
-          px: { xs: 4, md: 10, lg: gutter(240, 1080) },
+          px: EDGE_X,
           pb: 6,
           '& .slick-dots': { bottom: '-44px' },
           '& .slick-dots li': { width: 'auto', margin: '0 4px' },
@@ -86,7 +86,7 @@ function NoiPhet() {
             width: '28px',
             background: 'linear-gradient(90deg, #6161FF, #8A5CFF)'
           },
-          '& .slick-slide > div': { px: 4, pt: 2, pb: 6 }
+          '& .slick-slide > div': { pt: 2, pb: 6 }
         }}
       >
         <Box sx={{ position: 'relative' }}>
@@ -96,13 +96,13 @@ function NoiPhet() {
             ))}
           </Slider>
           <IconButton
-            sx={{ ...arrowSx, left: 0, transform: 'translateY(-50%)' }}
+            sx={{ ...arrowSx, left: 0, transform: 'translate(-50%, -50%)' }}
             onClick={() => sliderRef.current?.slickPrev()}
           >
             <ArrowBackIcon sx={{ fontSize: 22 }} />
           </IconButton>
           <IconButton
-            sx={{ ...arrowSx, right: 0, transform: 'translateY(-50%)' }}
+            sx={{ ...arrowSx, right: 0, transform: 'translate(50%, -50%)' }}
             onClick={() => sliderRef.current?.slickNext()}
           >
             <ArrowForwardIcon sx={{ fontSize: 22 }} />

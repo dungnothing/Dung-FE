@@ -25,7 +25,7 @@ import {
   accentAt,
   tint
 } from './PlatformShared'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const steps = [
   {
@@ -150,7 +150,7 @@ function AutomationsPage() {
           border: '1px solid #E6E8FA',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
-          mx: { lg: gutter(32) },
+          mx: EDGE_X,
           px: { xs: 3, md: 6, lg: 10 },
           py: { xs: 8, md: 12 },
           display: 'flex',
@@ -219,7 +219,7 @@ function AutomationsPage() {
       </Box>
 
       {/* 3 bước chạy lặp liên tục */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 8, md: 12 } }}>
+      <Box sx={{ px: EDGE_X, py: { xs: 8, md: 12 } }}>
         <motion.div
           className="text-center md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D] pb-12"
           variants={fadeUpVariants}
@@ -233,7 +233,7 @@ function AutomationsPage() {
       </Box>
 
       {/* Mẫu dùng ngay + tính năng */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, pb: { xs: 8, md: 12 } }}>
+      <Box sx={{ px: EDGE_X, pb: { xs: 8, md: 12 } }}>
         <Box className="grid gap-8 grid-cols-1 lg:grid-cols-2 max-w-7xl mx-auto items-stretch">
           <TemplatesCard />
           <motion.div
@@ -263,7 +263,7 @@ function AutomationsPage() {
       </Box>
 
       {/* CTA tối */}
-      <Box sx={{ px: { xs: 2, md: 4, lg: gutter(32) } }}>
+      <Box sx={{ px: EDGE_X }}>
         <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
           <Box
             sx={{

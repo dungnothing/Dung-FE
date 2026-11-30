@@ -26,7 +26,7 @@ import {
   accentAt,
   tint
 } from './PlatformShared'
-import { gutter } from '~/components/HomePage/layout/gutter'
+import { EDGE_X } from '~/components/HomePage/layout/gutter'
 
 const features = [
   {
@@ -72,7 +72,7 @@ function DashboardPage() {
           background: 'linear-gradient(180deg, #F0F3FF 0%, #F7F5FF 100%)',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
-          mx: { lg: gutter(32) },
+          mx: EDGE_X,
           px: { xs: 3, md: 6 },
           pt: { xs: 8, md: 12 },
           pb: { xs: 20, md: 32 },
@@ -134,7 +134,7 @@ function DashboardPage() {
       </Box>
 
       {/* Cửa sổ dashboard đè lên mép hero */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, mt: { xs: -16, md: -26 }, position: 'relative' }}>
+      <Box sx={{ px: EDGE_X, mt: { xs: -16, md: -26 }, position: 'relative' }}>
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ function DashboardPage() {
         >
           <Box
             sx={{
-              maxWidth: '1200px',
+              maxWidth: '1120px',
               mx: 'auto',
               borderRadius: '24px',
               bgcolor: '#FAFAFE',
@@ -167,7 +167,7 @@ function DashboardPage() {
       </Box>
 
       {/* Lưới tính năng */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 8, md: 12 } }}>
+      <Box sx={{ px: EDGE_X, py: { xs: 8, md: 12 } }}>
         <motion.div
           className="text-center md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D] pb-10"
           variants={fadeUpVariants}
@@ -213,7 +213,7 @@ function DashboardPage() {
       </Box>
 
       {/* CTA tím: chữ trái, số phải */}
-      <Box sx={{ px: { xs: 2, md: 4, lg: gutter(32) } }}>
+      <Box sx={{ px: EDGE_X }}>
         <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
           <Box
             sx={{
