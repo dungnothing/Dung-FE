@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import RuleIcon from '@mui/icons-material/Rule'
 import ScheduleIcon from '@mui/icons-material/Schedule'
@@ -8,16 +9,117 @@ import GroupsIcon from '@mui/icons-material/Groups'
 import HistoryIcon from '@mui/icons-material/History'
 import SmartToyIcon from '@mui/icons-material/SmartToy'
 import LibraryBooksIcon from '@mui/icons-material/LibraryBooks'
-import { fadeUpVariants, fadeRightVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
+import TuneIcon from '@mui/icons-material/Tune'
+import TouchAppIcon from '@mui/icons-material/TouchApp'
+import RocketLaunchIcon from '@mui/icons-material/RocketLaunch'
+import { fadeUpVariants, fadeRightVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { RecipeCard, TemplatesCard } from './PlatformVisuals'
-import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL, accentAt, tint } from './PlatformShared'
+import {
+  PageShell,
+  Badge,
+  PrimaryButton,
+  SecondaryButton,
+  ease,
+  gradientText,
+  CONSULT_URL,
+  accentAt,
+  tint
+} from './PlatformShared'
 import { gutter } from '~/components/HomePage/layout/gutter'
 
 const steps = [
-  { title: 'Chọn điều kiện', text: 'Thẻ đổi cột, tới hạn, có bình luận mới hay đến một giờ cố định.' },
-  { title: 'Chọn hành động', text: 'Giao việc, gửi thông báo, gắn nhãn, chuyển thẻ hoặc tạo việc mới.' },
-  { title: 'Bật và yên tâm', text: 'Quy tắc tự chạy 24/7, bạn xem lại mọi lần chạy trong nhật ký.' }
+  {
+    icon: <TuneIcon />,
+    title: 'Chọn điều kiện',
+    text: 'Thẻ đổi cột, tới hạn, có bình luận mới hay đến một giờ cố định.'
+  },
+  {
+    icon: <TouchAppIcon />,
+    title: 'Chọn hành động',
+    text: 'Giao việc, gửi thông báo, gắn nhãn, chuyển thẻ hoặc tạo việc mới.'
+  },
+  {
+    icon: <RocketLaunchIcon />,
+    title: 'Bật và yên tâm',
+    text: 'Quy tắc tự chạy 24/7, bạn xem lại mọi lần chạy trong nhật ký.'
+  }
 ]
+
+// Mỗi nhịp sáng thêm một bước; nhịp cuối giữ trọn 3 bước rồi chạy lại từ đầu
+const STEP_MS = 1400
+const STEP_TICKS = steps.length + 1
+
+function useStepLoop() {
+  const [tick, setTick] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => (t + 1) % STEP_TICKS), STEP_MS)
+    return () => clearInterval(id)
+  }, [])
+
+  return Math.min(tick, steps.length - 1)
+}
+
+function StepsLoop() {
+  const active = useStepLoop()
+  const progress = (active / (steps.length - 1)) * 100
+
+  return (
+    <div className="relative grid gap-10 md:gap-6 grid-cols-1 md:grid-cols-3 max-w-[1100px] mx-auto">
+      {/* Đường nối: nền nhạt + đoạn đã chạy */}
+      <div className="hidden md:block absolute top-8 left-[16.66%] right-[16.66%] h-[2px] bg-[#E6E8FA]">
+        <motion.div
+          className="h-full bg-gradient-to-r from-[#6161FF] to-[#8A5CFF]"
+          animate={{ width: `${progress}%` }}
+          transition={{ duration: active === 0 ? 0 : 0.8, ease }}
+        />
+      </div>
+
+      {steps.map((step, i) => {
+        const reached = i <= active
+        const color = accentAt(i)
+        return (
+          <div key={step.title} className="relative flex flex-col items-center text-center gap-3">
+            <div className="relative w-16 h-16">
+              {/* Vòng sóng ở bước đang chạy */}
+              {i === active && (
+                <motion.span
+                  key={`pulse-${active}`}
+                  className="absolute inset-0 rounded-full"
+                  style={{ backgroundColor: color }}
+                  initial={{ opacity: 0.35, scale: 1 }}
+                  animate={{ opacity: 0, scale: 1.6 }}
+                  transition={{ duration: 1.2, ease: 'easeOut' }}
+                />
+              )}
+              <motion.div
+                className="relative w-16 h-16 rounded-full flex items-center justify-center border-2"
+                animate={{
+                  backgroundColor: reached ? color : '#FFFFFF',
+                  borderColor: reached ? color : '#E6E8FA',
+                  color: reached ? '#FFFFFF' : '#A5A8C8',
+                  scale: i === active ? 1.08 : 1
+                }}
+                transition={{ duration: 0.4, ease }}
+                style={{ boxShadow: reached ? `0 12px 24px -12px ${color}` : 'none' }}
+              >
+                {step.icon}
+              </motion.div>
+            </div>
+            <div
+              className={`text-[19px] font-semibold pt-2 transition-colors duration-300 ${
+                reached ? 'text-[#1F1F3D]' : 'text-[#8A8AA8]'
+              }`}
+            >
+              {step.title}
+            </div>
+            <div className="text-[15px] leading-relaxed text-[#5B5B7A] max-w-[300px]">{step.text}</div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 const features = [
   { icon: <RuleIcon />, title: 'Quy tắc Khi – Thì', text: 'Ghép điều kiện và hành động như ghép câu, không cần code.' },
@@ -66,10 +168,12 @@ function AutomationsPage() {
         />
 
         <div className="relative flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            <Badge icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}>
-              Tự động hóa
-            </Badge>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease }}
+          >
+            <Badge icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}>Tự động hóa</Badge>
           </motion.div>
 
           <motion.div
@@ -78,8 +182,7 @@ function AutomationsPage() {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
           >
-            Để việc lặp lại{' '}
-            <span className={gradientText}>tự chạy</span>
+            Để việc lặp lại <span className={gradientText}>tự chạy</span>
           </motion.div>
 
           <motion.div
@@ -99,9 +202,7 @@ function AutomationsPage() {
             transition={{ duration: 0.6, delay: 0.45, ease }}
           >
             <PrimaryButton onClick={() => navigate('/sign-up')}>Tạo quy tắc đầu tiên</PrimaryButton>
-            <SecondaryButton onClick={() => window.open(CONSULT_URL, '_blank')}>
-              Cần tư vấn
-            </SecondaryButton>
+            <SecondaryButton onClick={() => window.open(CONSULT_URL, '_blank')}>Cần tư vấn</SecondaryButton>
           </motion.div>
         </div>
 
@@ -117,7 +218,7 @@ function AutomationsPage() {
         </motion.div>
       </Box>
 
-      {/* 3 bước, nối bằng đường kẻ */}
+      {/* 3 bước chạy lặp liên tục */}
       <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 8, md: 12 } }}>
         <motion.div
           className="text-center md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D] pb-12"
@@ -128,30 +229,7 @@ function AutomationsPage() {
         >
           Bật tự động hóa trong 3 bước
         </motion.div>
-        <motion.div
-          className="relative grid gap-10 md:gap-6 grid-cols-1 md:grid-cols-3 max-w-[1100px] mx-auto"
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={scrollViewport}
-        >
-          <motion.div
-            className="hidden md:block absolute top-7 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-[#6161FF] to-[#8A5CFF] origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.3, ease }}
-          />
-          {steps.map((step, i) => (
-            <motion.div key={step.title} variants={staggerItemVariants} className="relative flex flex-col items-center text-center gap-3">
-              <div className="w-14 h-14 rounded-full bg-white border-2 border-[#6161FF] text-[#6161FF] text-[20px] font-bold flex items-center justify-center shadow-[0_10px_24px_-10px_rgba(97,97,255,0.7)]">
-                {i + 1}
-              </div>
-              <div className="text-[19px] font-semibold text-[#1F1F3D] pt-2">{step.title}</div>
-              <div className="text-[15px] leading-relaxed text-[#5B5B7A] max-w-[300px]">{step.text}</div>
-            </motion.div>
-          ))}
-        </motion.div>
+        <StepsLoop />
       </Box>
 
       {/* Mẫu dùng ngay + tính năng */}
@@ -176,12 +254,8 @@ function AutomationsPage() {
                 >
                   {feature.icon}
                 </div>
-                <div className="text-[16px] font-semibold text-[#1F1F3D] pt-2">
-                  {feature.title}
-                </div>
-                <div className="text-[14px] text-[#5B5B7A] pt-1">
-                  {feature.text}
-                </div>
+                <div className="text-[16px] font-semibold text-[#1F1F3D] pt-2">{feature.title}</div>
+                <div className="text-[14px] text-[#5B5B7A] pt-1">{feature.text}</div>
               </div>
             ))}
           </motion.div>
@@ -212,14 +286,14 @@ function AutomationsPage() {
             <div className="relative flex flex-wrap justify-center gap-x-12 gap-y-4">
               {numbers.map((item) => (
                 <div key={item.label}>
-                  <div className={`text-[36px] font-bold ${gradientText}`}>
-                    {item.value}
-                  </div>
+                  <div className={`text-[36px] font-bold ${gradientText}`}>{item.value}</div>
                   <div className="text-[14px] text-[#5B5B7A]">{item.label}</div>
                 </div>
               ))}
             </div>
-            <div className="relative md:text-[32px] text-[24px] font-semibold">Thời gian của bạn đáng giá hơn việc lặp lại</div>
+            <div className="relative md:text-[32px] text-[24px] font-semibold">
+              Thời gian của bạn đáng giá hơn việc lặp lại
+            </div>
             <motion.div className="relative" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
               <PrimaryButton onClick={() => navigate('/sign-up')}>Đăng ký ngay</PrimaryButton>
             </motion.div>

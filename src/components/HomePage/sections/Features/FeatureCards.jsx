@@ -126,130 +126,155 @@ function CardArrow() {
             justifyContent: 'center'
           },
           // slick centerMode ghi đè padding của .slick-list → chừa chỗ cho card nhấc lên + bóng ở đây
-          '& .slick-slide > div': { width: '100%', display: 'flex', justifyContent: 'center', pt: 3, pb: 6, '& > div': { width: '100%' } }
+          '& .slick-slide > div': {
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            pt: 3,
+            pb: 6,
+            '& > div': { width: '100%' }
+          }
         }}
       >
         <div className="overflow-hidden">
           <div className="-mx-[10px]">
-        <Slider ref={sliderRef} {...settings}>
-          {cardData.map((card, index) => (
-            <div key={index}>
-              <motion.div
-                className="w-full"
-                whileHover={{ y: -10 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
-                <Card
-                  sx={{
-                    width: '100%',
-                    height: '350px',
-                    borderRadius: '20px',
-                    p: 4,
-                    position: 'relative',
-                    overflow: 'hidden',
-                    background: `linear-gradient(145deg, ${card.gradientColors} 0%, ${card.gradientColors}CC 100%)`,
-                    boxShadow:
-                      hoveredCard === index
-                        ? `0 24px 48px -12px ${card.gradientColors}AA`
-                        : `0 10px 24px -12px ${card.gradientColors}88`,
-                    transition: 'box-shadow 0.3s ease'
-                  }}
-                >
-                  {/* Vòng sáng trang trí góc phải */}
+            <Slider ref={sliderRef} {...settings}>
+              {cardData.map((card, index) => (
+                <div key={index}>
                   <motion.div
-                    className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/15"
-                    animate={{ scale: hoveredCard === index ? 1.4 : 1 }}
-                    transition={{ duration: 0.5 }}
-                  />
-                  <div className="absolute -bottom-20 -left-10 w-40 h-40 rounded-full bg-white/10" />
-
-                  <Box
-                    sx={{
-                      position: 'relative',
-                      height: '100%',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      transition: 'all 0.3s ease',
-                      opacity: hoveredCard === index ? 0.25 : 1,
-                      transform: hoveredCard === index ? 'scale(0.95)' : 'scale(1)'
-                    }}
+                    className="w-full"
+                    whileHover={{ y: -10 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                    onMouseEnter={() => setHoveredCard(index)}
+                    onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div>
-                      <div className="text-[34px] leading-tight font-semibold text-[#FFFDF6]">{card.title}</div>
-                      <div className="text-[34px] leading-tight font-light text-[#FFFDF6]">{card.title1}</div>
-                      <div className="text-[18px] font-light text-[#FFFDF6]/90 pt-4">{card.description}</div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center">{card.icon}</div>
-                      <div className="flex flex-col">
-                        <div className="text-[15px] font-medium text-[#FFFDF6]">{card.iconText}</div>
-                        <div className="text-[15px] font-light text-[#FFFDF6]/80">{card.iconText1}</div>
-                      </div>
-                    </div>
-                  </Box>
-
-                  <AnimatePresence>
-                    {hoveredCard === index && (
+                    <Card
+                      sx={{
+                        width: '100%',
+                        height: '350px',
+                        borderRadius: '20px',
+                        p: 4,
+                        position: 'relative',
+                        overflow: 'hidden',
+                        background: `linear-gradient(145deg, ${card.gradientColors} 0%, ${card.gradientColors}CC 100%)`,
+                        boxShadow:
+                          hoveredCard === index
+                            ? `0 24px 48px -12px ${card.gradientColors}AA`
+                            : `0 10px 24px -12px ${card.gradientColors}88`,
+                        transition: 'box-shadow 0.3s ease'
+                      }}
+                    >
+                      {/* Vòng sáng trang trí góc phải */}
                       <motion.div
-                        className="absolute inset-0 flex items-center justify-center"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                        className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/15"
+                        animate={{ scale: hoveredCard === index ? 1.4 : 1 }}
+                        transition={{ duration: 0.5 }}
+                      />
+                      <div className="absolute -bottom-20 -left-10 w-40 h-40 rounded-full bg-white/10" />
+
+                      <Box
+                        sx={{
+                          position: 'relative',
+                          height: '100%',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          transition: 'all 0.3s ease',
+                          opacity: hoveredCard === index ? 0.25 : 1,
+                          transform: hoveredCard === index ? 'scale(0.95)' : 'scale(1)'
+                        }}
                       >
-                        <motion.div
-                          initial={{ y: 16, scale: 0.9 }}
-                          animate={{ y: 0, scale: 1 }}
-                          exit={{ y: 16, scale: 0.9 }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                        >
-                          <Button
-                            variant="contained"
-                            endIcon={<ArrowForwardIcon />}
-                            sx={{
-                              px: 3.5,
-                              height: '50px',
-                              fontSize: '18px',
-                              fontWeight: 600,
-                              textTransform: 'none',
-                              borderRadius: '99px',
-                              color: card.gradientColors,
-                              backgroundColor: '#FFFFFF',
-                              boxShadow: '0 10px 24px rgba(0, 0, 0, 0.2)',
-                              '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
-                              '&:hover': { backgroundColor: '#FFFFFF' },
-                              '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' }
-                            }}
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              navigate('/sign-up')
-                            }}
+                        <div>
+                          <div className="text-[34px] leading-tight font-semibold text-[#FFFDF6]">{card.title}</div>
+                          <div className="text-[34px] leading-tight font-light text-[#FFFDF6]">{card.title1}</div>
+                          <div className="text-[18px] font-light text-[#FFFDF6]/90 pt-4">{card.description}</div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center">
+                            {card.icon}
+                          </div>
+                          <div className="flex flex-col">
+                            <div className="text-[15px] font-medium text-[#FFFDF6]">{card.iconText}</div>
+                            <div className="text-[15px] font-light text-[#FFFDF6]/80">{card.iconText1}</div>
+                          </div>
+                        </div>
+                      </Box>
+
+                      <AnimatePresence>
+                        {hoveredCard === index && (
+                          <motion.div
+                            className="absolute inset-0 flex items-center justify-center"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
                           >
-                            Bắt đầu
-                          </Button>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </Card>
-              </motion.div>
-            </div>
-          ))}
-        </Slider>
+                            <motion.div
+                              initial={{ y: 16, scale: 0.9 }}
+                              animate={{ y: 0, scale: 1 }}
+                              exit={{ y: 16, scale: 0.9 }}
+                              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                            >
+                              <Button
+                                variant="contained"
+                                endIcon={<ArrowForwardIcon />}
+                                sx={{
+                                  px: 3.5,
+                                  height: '50px',
+                                  fontSize: '18px',
+                                  fontWeight: 600,
+                                  textTransform: 'none',
+                                  borderRadius: '99px',
+                                  color: card.gradientColors,
+                                  backgroundColor: '#FFFFFF',
+                                  boxShadow: '0 10px 24px rgba(0, 0, 0, 0.2)',
+                                  '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
+                                  '&:hover': { backgroundColor: '#FFFFFF' },
+                                  '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' }
+                                }}
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  navigate('/sign-up')
+                                }}
+                              >
+                                Bắt đầu
+                              </Button>
+                            </motion.div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </Card>
+                  </motion.div>
+                </div>
+              ))}
+            </Slider>
           </div>
         </div>
 
         <IconButton
-          sx={{ ...arrowButtonSx, position: 'absolute', top: 'calc(50% - 12px)', left: edge, transform: 'translate(-50%, -50%)', zIndex: 2, '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(-50%, -50%) scale(1.1)' } }}
+          sx={{
+            ...arrowButtonSx,
+            position: 'absolute',
+            top: 'calc(50% - 12px)',
+            left: edge,
+            transform: 'translate(-50%, -50%)',
+            zIndex: 2,
+            '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(-50%, -50%) scale(1.1)' }
+          }}
           onClick={() => sliderRef.current?.slickPrev()}
         >
           <ArrowBackIcon sx={{ fontSize: '26px' }} />
         </IconButton>
         <IconButton
-          sx={{ ...arrowButtonSx, position: 'absolute', top: 'calc(50% - 12px)', right: edge, transform: 'translate(50%, -50%)', zIndex: 2, '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(50%, -50%) scale(1.1)' } }}
+          sx={{
+            ...arrowButtonSx,
+            position: 'absolute',
+            top: 'calc(50% - 12px)',
+            right: edge,
+            transform: 'translate(50%, -50%)',
+            zIndex: 2,
+            '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(50%, -50%) scale(1.1)' }
+          }}
           onClick={() => sliderRef.current?.slickNext()}
         >
           <ArrowForwardIcon sx={{ fontSize: '26px' }} />

@@ -33,7 +33,10 @@ function TestimonialSlide({ quote, author, title, stat, source }) {
 
         <div className="group text-[14px] font-medium text-[#6161FF] cursor-pointer flex justify-end items-center gap-1 mt-2">
           <span className="group-hover:underline">Đọc câu chuyện</span>
-          <ArrowForwardIcon sx={{ fontSize: 16 }} className="transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowForwardIcon
+            sx={{ fontSize: 16 }}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
         </div>
       </Box>
 

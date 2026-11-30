@@ -8,17 +8,48 @@ import FilterAltIcon from '@mui/icons-material/FilterAlt'
 import IosShareIcon from '@mui/icons-material/IosShare'
 import AlarmIcon from '@mui/icons-material/Alarm'
 import LockIcon from '@mui/icons-material/Lock'
-import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
+import {
+  fadeUpVariants,
+  staggerContainerVariants,
+  staggerItemVariants,
+  scrollViewport
+} from '~/helpers/hooks/useScrollAnimation'
 import { DashboardVisual } from './PlatformVisuals'
-import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL, accentAt, tint } from './PlatformShared'
+import {
+  PageShell,
+  Badge,
+  PrimaryButton,
+  SecondaryButton,
+  ease,
+  gradientText,
+  CONSULT_URL,
+  accentAt,
+  tint
+} from './PlatformShared'
 import { gutter } from '~/components/HomePage/layout/gutter'
 
 const features = [
-  { icon: <WidgetsIcon />, title: 'Widget kéo thả', text: 'Tự sắp xếp biểu đồ, bảng số liệu và danh sách theo cách bạn muốn.' },
-  { icon: <QueryStatsIcon />, title: 'Báo cáo tức thì', text: 'Số liệu tự cập nhật mỗi khi thẻ thay đổi, không cần tổng hợp tay.' },
-  { icon: <FilterAltIcon />, title: 'Lọc linh hoạt', text: 'Xem theo dự án, nhóm, người phụ trách hoặc khoảng thời gian.' },
+  {
+    icon: <WidgetsIcon />,
+    title: 'Widget kéo thả',
+    text: 'Tự sắp xếp biểu đồ, bảng số liệu và danh sách theo cách bạn muốn.'
+  },
+  {
+    icon: <QueryStatsIcon />,
+    title: 'Báo cáo tức thì',
+    text: 'Số liệu tự cập nhật mỗi khi thẻ thay đổi, không cần tổng hợp tay.'
+  },
+  {
+    icon: <FilterAltIcon />,
+    title: 'Lọc linh hoạt',
+    text: 'Xem theo dự án, nhóm, người phụ trách hoặc khoảng thời gian.'
+  },
   { icon: <AlarmIcon />, title: 'Cảnh báo trễ hạn', text: 'Việc sắp quá hạn được đánh dấu nổi bật để xử lý kịp lúc.' },
-  { icon: <IosShareIcon />, title: 'Chia sẻ & xuất file', text: 'Gửi báo cáo cho cấp trên chỉ với một đường dẫn hoặc file PDF.' },
+  {
+    icon: <IosShareIcon />,
+    title: 'Chia sẻ & xuất file',
+    text: 'Gửi báo cáo cho cấp trên chỉ với một đường dẫn hoặc file PDF.'
+  },
   { icon: <LockIcon />, title: 'Phân quyền xem', text: 'Mỗi người chỉ thấy đúng phần số liệu họ được phép xem.' }
 ]
 
@@ -63,7 +94,12 @@ function DashboardPage() {
           transition={{ duration: 14, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
         />
 
-        <motion.div className="relative" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+        <motion.div
+          className="relative"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease }}
+        >
           <Badge icon={<DashboardIcon sx={{ fontSize: 16 }} />}>Bảng điều khiển</Badge>
         </motion.div>
 
@@ -99,7 +135,11 @@ function DashboardPage() {
 
       {/* Cửa sổ dashboard đè lên mép hero */}
       <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, mt: { xs: -16, md: -26 }, position: 'relative' }}>
-        <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease }}>
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease }}
+        >
           <Box
             sx={{
               maxWidth: '1200px',
@@ -115,7 +155,9 @@ function DashboardPage() {
               <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
               <span className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
               <span className="w-3 h-3 rounded-full bg-[#28C840]" />
-              <div className="ml-4 px-4 py-1 rounded-lg bg-[#F6F7FB] text-[12px] text-[#8A8AA8]">wednesday.com/dashboard</div>
+              <div className="ml-4 px-4 py-1 rounded-lg bg-[#F6F7FB] text-[12px] text-[#8A8AA8]">
+                wednesday.com/dashboard
+              </div>
             </div>
             <Box sx={{ p: { xs: 2, md: 4 } }}>
               <DashboardVisual />
@@ -193,7 +235,9 @@ function DashboardPage() {
             <div className="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-white/10" />
 
             <div className="relative flex flex-col items-center lg:items-start text-center lg:text-left gap-4 max-w-[460px]">
-              <div className="md:text-[34px] text-[26px] leading-tight font-semibold">Sẵn sàng làm việc nhẹ nhàng hơn?</div>
+              <div className="md:text-[34px] text-[26px] leading-tight font-semibold">
+                Sẵn sàng làm việc nhẹ nhàng hơn?
+              </div>
               <div className="text-[16px] text-white/80">Tạo tài khoản miễn phí, không cần thẻ thanh toán.</div>
               <motion.div className="pt-2" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
                 <PrimaryButton white onClick={() => navigate('/sign-up')}>

@@ -135,7 +135,7 @@ function Header({ setIsChoice, onTopRef }) {
               fontSize: { lg: '14px', xs: '12px' },
               borderRadius: '999px',
               p: 0,
-                textTransform: 'none',
+              textTransform: 'none',
               fontWeight: 500,
               transition: 'all 0.2s ease',
               '&:hover': {

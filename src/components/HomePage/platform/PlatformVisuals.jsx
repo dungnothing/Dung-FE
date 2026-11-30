@@ -208,7 +208,7 @@ export function IntegrationsVisual() {
       </div>
 
       {/* Lưới ứng dụng */}
-      <motion.div layout className="grid w-full gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <motion.div layout className="grid w-full gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {shown.map((app) => (
             <motion.div

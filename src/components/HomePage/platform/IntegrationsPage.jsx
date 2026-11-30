@@ -3,7 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import ElectricBoltIcon from '@mui/icons-material/ElectricBolt'
 import CheckIcon from '@mui/icons-material/Check'
-import { fadeUpVariants, fadeLeftVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
+import {
+  fadeUpVariants,
+  fadeLeftVariants,
+  staggerContainerVariants,
+  staggerItemVariants,
+  scrollViewport
+} from '~/helpers/hooks/useScrollAnimation'
 import { IntegrationsVisual, OrbitVisual } from './PlatformVisuals'
 import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
 import { gutter } from '~/components/HomePage/layout/gutter'
@@ -48,7 +54,11 @@ function IntegrationsPage() {
         }}
       >
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-6 max-w-[560px]">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease }}
+          >
             <Badge icon={<ElectricBoltIcon sx={{ fontSize: 16 }} />}>Tích hợp</Badge>
           </motion.div>
 
@@ -115,7 +125,9 @@ function IntegrationsPage() {
           whileInView="visible"
           viewport={scrollViewport}
         >
-          <div className="md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D]">Thư viện ứng dụng</div>
+          <div className="md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D]">
+            Thư viện ứng dụng
+          </div>
           <div className="text-[16px] text-[#5B5B7A] pt-2">Chọn nhóm để xem các ứng dụng đã sẵn sàng kết nối</div>
         </motion.div>
         <Box sx={{ maxWidth: '1100px', mx: 'auto' }}>
@@ -128,8 +140,6 @@ function IntegrationsPage() {
         sx={{
           px: { xs: 2, md: 6, lg: gutter(96) },
           py: { xs: 8, md: 12 },
-          maxWidth: '1280px',
-          mx: 'auto',
           display: 'flex',
           flexDirection: { xs: 'column', lg: 'row' },
           gap: { xs: 5, lg: 10 }
@@ -146,8 +156,8 @@ function IntegrationsPage() {
             Vì sao đội bạn <span className={gradientText}>sẽ thích</span>
           </div>
           <div className="text-[17px] leading-relaxed text-[#5B5B7A]">
-            Tích hợp không chỉ là nối dây. Wednesday giữ dữ liệu khớp nhau, an toàn và luôn trong tầm kiểm soát của
-            quản trị viên.
+            Tích hợp không chỉ là nối dây. Wednesday giữ dữ liệu khớp nhau, an toàn và luôn trong tầm kiểm soát của quản
+            trị viên.
           </div>
         </motion.div>
 

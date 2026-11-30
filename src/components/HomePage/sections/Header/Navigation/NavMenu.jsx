@@ -75,19 +75,19 @@ function NavMenu({ open, onClose, introOpen, featureOpen, contactOpen, triggerRe
               Nơi nào có gió, nơi đó có <span className="font-semibold text-[#6161FF]">Wednesday</span>
             </div>
             <Box className="flex gap-1 items-center">
-            <Button disableRipple sx={navActionSx} onClick={() => navigate('/sign-in')}>
-              Bắt đầu trải nghiệm
-              <ArrowForwardIcon sx={{ fontSize: '16px' }} />
-            </Button>
-            <Divider orientation="vertical" flexItem sx={{ borderColor: '#DADCE0' }} />
-            <Button
-              disableRipple
-              sx={navActionSx}
-              onClick={() => window.open('https://web.facebook.com/dungvhtb', '_blank')}
-            >
-              Cần tư vấn
-              <ArrowForwardIcon sx={{ fontSize: '16px' }} />
-            </Button>
+              <Button disableRipple sx={navActionSx} onClick={() => navigate('/sign-in')}>
+                Bắt đầu trải nghiệm
+                <ArrowForwardIcon sx={{ fontSize: '16px' }} />
+              </Button>
+              <Divider orientation="vertical" flexItem sx={{ borderColor: '#DADCE0' }} />
+              <Button
+                disableRipple
+                sx={navActionSx}
+                onClick={() => window.open('https://web.facebook.com/dungvhtb', '_blank')}
+              >
+                Cần tư vấn
+                <ArrowForwardIcon sx={{ fontSize: '16px' }} />
+              </Button>
             </Box>
           </Box>
         </Box>

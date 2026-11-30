@@ -65,12 +65,7 @@ function NoiPhet() {
   const sliderRef = useRef(null)
 
   return (
-    <motion.div
-      variants={fadeUpVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={scrollViewport}
-    >
+    <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
       <Box
         sx={{
           width: 'full',
@@ -95,7 +90,7 @@ function NoiPhet() {
         }}
       >
         <Box sx={{ position: 'relative' }}>
-          <Slider ref={sliderRef} {...settings} className="custom-slick">
+          <Slider ref={sliderRef} {...settings}>
             {testimonials.map((item, index) => (
               <TestimonialSlide key={index} {...item} />
             ))}

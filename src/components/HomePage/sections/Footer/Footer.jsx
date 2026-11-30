@@ -7,7 +7,12 @@ import XIcon from '@mui/icons-material/X'
 import RedditIcon from '@mui/icons-material/Reddit'
 import GooglePlay from '~/assets/image-app/chplay.png'
 import { motion } from 'motion/react'
-import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
+import {
+  fadeUpVariants,
+  staggerContainerVariants,
+  staggerItemVariants,
+  scrollViewport
+} from '~/helpers/hooks/useScrollAnimation'
 import AppStore from '~/assets/image-app/appstore.png'
 import Brand from '~/assets/image-app/brand.png'
 

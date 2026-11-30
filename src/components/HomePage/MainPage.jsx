@@ -61,7 +61,11 @@ function MainPage() {
           }}
         >
           <div className="md:text-[52px] text-[34px] leading-tight font-semibold tracking-tight text-center text-[#1F1F3D]">
-            Nâng cao <span className="bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">hiệu suất</span> công việc của bạn
+            Nâng cao{' '}
+            <span className="bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">
+              hiệu suất
+            </span>{' '}
+            công việc của bạn
           </div>
           <div className="text-[20px] font-light text-[#5B5B7A] max-w-[560px] w-full text-center">
             Một hệ thống linh hoạt, giúp bạn làm việc nhóm hiệu quả
