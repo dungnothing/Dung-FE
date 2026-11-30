@@ -264,68 +264,155 @@ const automationTemplates = [
   'Khi có bình luận mới → gửi tin nhắn cho người được nhắc tên'
 ]
 
-export function AutomationVisual() {
+export function RecipeCard() {
   return (
-    <Box className="flex flex-col lg:flex-row gap-8 items-stretch">
-      {/* Công thức Khi → Thì */}
-      <Box sx={{ ...cardSx, flex: 1, p: { xs: 3, md: 4 } }}>
-        <div className="text-[16px] font-semibold text-[#1F1F3D] pb-6">Công thức tự động</div>
-        <div className="relative flex flex-col gap-6">
-          {/* Đường nối dọc + chấm sáng chạy */}
-          <div className="absolute left-[22px] top-6 bottom-6 w-[2px] bg-[#ECEEFB]" />
-          <motion.div
-            className="absolute left-[18px] w-[10px] h-[10px] rounded-full bg-[#6161FF] shadow-[0_0_12px_rgba(97,97,255,0.9)]"
-            animate={{ top: ['8%', '88%'] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+    <Box sx={{ ...cardSx, p: { xs: 3, md: 4 }, boxShadow: '0 30px 80px -20px rgba(97, 97, 255, 0.55)' }}>
+      <div className="flex items-center justify-between pb-6">
+        <div className="text-[16px] font-semibold text-[#1F1F3D]">Công thức tự động</div>
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-[#00CA72]">
+          <motion.span
+            className="w-2 h-2 rounded-full bg-[#00CA72]"
+            animate={{ opacity: [1, 0.3, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity }}
           />
-          {recipeSteps.map((step, i) => (
-            <motion.div
-              key={step.tag}
-              className="relative flex items-center gap-4"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15, ease }}
-            >
-              <div
-                className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-white"
-                style={{ backgroundColor: step.color, boxShadow: `0 8px 18px -8px ${step.color}` }}
-              >
-                {step.icon}
-              </div>
-              <div className="flex-1 rounded-xl bg-[#F6F7FB] px-4 py-3">
-                <span className="text-[12px] font-bold uppercase tracking-wider" style={{ color: step.color }}>
-                  {step.tag}
-                </span>
-                <div className="text-[15px] text-[#333446]">{step.text}</div>
-              </div>
-            </motion.div>
-          ))}
+          Đang chạy
         </div>
-      </Box>
-
-      {/* Mẫu có sẵn */}
-      <Box sx={{ ...cardSx, flex: 1, p: { xs: 3, md: 4 } }}>
-        <div className="text-[16px] font-semibold text-[#1F1F3D] pb-4">Mẫu dùng ngay</div>
-        <div className="flex flex-col gap-2">
-          {automationTemplates.map((item, i) => (
-            <motion.div
-              key={item}
-              className="group flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-colors duration-200 hover:bg-[#F0F3FF]"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06, ease }}
+      </div>
+      <div className="relative flex flex-col gap-6">
+        {/* Đường nối dọc + chấm sáng chạy */}
+        <div className="absolute left-[22px] top-6 bottom-6 w-[2px] bg-[#ECEEFB]" />
+        <motion.div
+          className="absolute left-[18px] w-[10px] h-[10px] rounded-full bg-[#6161FF] shadow-[0_0_12px_rgba(97,97,255,0.9)]"
+          animate={{ top: ['8%', '88%'] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {recipeSteps.map((step, i) => (
+          <motion.div
+            key={step.tag}
+            className="relative flex items-center gap-4"
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 + i * 0.15, ease }}
+          >
+            <div
+              className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-white"
+              style={{ backgroundColor: step.color, boxShadow: `0 8px 18px -8px ${step.color}` }}
             >
-              <BoltIcon sx={{ fontSize: 18, color: '#6161FF' }} />
-              <div className="flex-1 text-[14px] text-[#333446] group-hover:text-[#1F1F3D]">{item}</div>
-              <span className="text-[13px] font-semibold text-[#6161FF] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                Dùng mẫu
+              {step.icon}
+            </div>
+            <div className="flex-1 rounded-xl bg-[#F6F7FB] px-4 py-3">
+              <span className="text-[12px] font-bold uppercase tracking-wider" style={{ color: step.color }}>
+                {step.tag}
               </span>
-            </motion.div>
-          ))}
+              <div className="text-[15px] text-[#333446]">{step.text}</div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </Box>
+  )
+}
+
+export function TemplatesCard() {
+  return (
+    <Box sx={{ ...cardSx, height: '100%', p: { xs: 3, md: 4 } }}>
+      <div className="text-[16px] font-semibold text-[#1F1F3D] pb-4">Mẫu dùng ngay</div>
+      <div className="flex flex-col gap-2">
+        {automationTemplates.map((item, i) => (
+          <motion.div
+            key={item}
+            className="group flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-colors duration-200 hover:bg-[#F0F3FF]"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: i * 0.06, ease }}
+          >
+            <BoltIcon sx={{ fontSize: 18, color: '#6161FF' }} />
+            <div className="flex-1 text-[14px] text-[#333446] group-hover:text-[#1F1F3D]">{item}</div>
+            <span className="text-[13px] font-semibold text-[#6161FF] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              Dùng mẫu
+            </span>
+          </motion.div>
+        ))}
+      </div>
+    </Box>
+  )
+}
+
+/* ================= Quỹ đạo ứng dụng (hero Tích hợp) ================= */
+
+const rings = [
+  { radius: 120, duration: 28, apps: apps.slice(0, 4) },
+  { radius: 200, duration: 40, apps: apps.slice(4, 10), reverse: true }
+]
+
+export function OrbitVisual() {
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        width: 460,
+        height: 460,
+        flexShrink: 0,
+        transform: { xs: 'scale(0.68)', md: 'scale(0.85)', lg: 'none' },
+        my: { xs: -8, md: -4, lg: 0 }
+      }}
+    >
+      {rings.map((ring) => (
+        <div key={ring.radius}>
+          {/* Vòng quỹ đạo nét đứt */}
+          <div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#6161FF]/15"
+            style={{ width: ring.radius * 2, height: ring.radius * 2 }}
+          />
+          <motion.div
+            className="absolute inset-0"
+            animate={{ rotate: ring.reverse ? -360 : 360 }}
+            transition={{ duration: ring.duration, repeat: Infinity, ease: 'linear' }}
+          >
+            {ring.apps.map((app, i) => {
+              const angle = (360 / ring.apps.length) * i
+              return (
+                <div
+                  key={app.name}
+                  className="absolute left-1/2 top-1/2"
+                  style={{ transform: `rotate(${angle}deg) translate(${ring.radius}px) rotate(${-angle}deg)` }}
+                >
+                  {/* Quay ngược để chữ luôn đứng thẳng */}
+                  <motion.div
+                    className="-translate-x-1/2 -translate-y-1/2"
+                    animate={{ rotate: ring.reverse ? 360 : -360 }}
+                    transition={{ duration: ring.duration, repeat: Infinity, ease: 'linear' }}
+                  >
+                    <div
+                      title={app.name}
+                      className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-[20px] font-bold shadow-[0_12px_28px_-10px_rgba(31,31,61,0.35)]"
+                      style={{ color: app.color }}
+                    >
+                      {app.name.charAt(0)}
+                    </div>
+                  </motion.div>
+                </div>
+              )
+            })}
+          </motion.div>
         </div>
-      </Box>
+      ))}
+
+      {/* Lõi Wednesday */}
+      <motion.div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-[28px] bg-gradient-to-br from-[#6161FF] to-[#C05AFD] flex items-center justify-center text-white text-[44px] font-bold"
+        animate={{
+          boxShadow: [
+            '0 0 0 0 rgba(97, 97, 255, 0.45)',
+            '0 0 0 24px rgba(97, 97, 255, 0)',
+            '0 0 0 0 rgba(97, 97, 255, 0)'
+          ]
+        }}
+        transition={{ duration: 2.2, repeat: Infinity }}
+      >
+        W
+      </motion.div>
     </Box>
   )
 }
