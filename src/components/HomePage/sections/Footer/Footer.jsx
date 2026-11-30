@@ -6,6 +6,8 @@ import InstagramIcon from '@mui/icons-material/Instagram'
 import XIcon from '@mui/icons-material/X'
 import RedditIcon from '@mui/icons-material/Reddit'
 import GooglePlay from '~/assets/image-app/chplay.png'
+import { motion } from 'motion/react'
+import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import AppStore from '~/assets/image-app/appstore.png'
 import Brand from '~/assets/image-app/brand.png'
 
@@ -69,128 +71,97 @@ const footerData = {
   ]
 }
 
+const TikTokIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+  </svg>
+)
+
+const socials = [
+  { icon: <RedditIcon sx={{ fontSize: 18 }} />, url: 'https://www.reddit.com/', color: '#FF4500' },
+  { icon: <LinkedInIcon sx={{ fontSize: 18 }} />, url: 'https://www.linkedin.com/', color: '#0A66C2' },
+  { icon: <FacebookIcon sx={{ fontSize: 18 }} />, url: 'https://www.facebook.com/', color: '#1877F2' },
+  { icon: <YouTubeIcon sx={{ fontSize: 18 }} />, url: 'https://www.youtube.com/', color: '#FF0000' },
+  { icon: <XIcon sx={{ fontSize: 18 }} />, url: 'https://twitter.com/', color: '#000000' },
+  { icon: <InstagramIcon sx={{ fontSize: 18 }} />, url: 'https://www.instagram.com/', color: '#E1306C' },
+  { icon: <TikTokIcon />, url: 'https://www.tiktok.com/', color: '#000000' }
+]
+
+const legalLinks = ['Legal', 'Terms of Service', 'Privacy policy', 'Your privacy choices']
+
+const linkSx = {
+  fontSize: 13,
+  color: '#676879',
+  cursor: 'default',
+  lineHeight: 1.5,
+  width: 'fit-content',
+  transition: 'all 0.2s ease',
+  '&:hover': { color: '#6161FF', transform: 'translateX(3px)' }
+}
+
 export default function Footer({ isChoice }) {
+  const blurStyle = {
+    transition: 'all 0.2s ease',
+    filter: isChoice ? 'blur(4px) brightness(0.8)' : 'none',
+    opacity: isChoice ? 0.8 : 1,
+    pointerEvents: isChoice ? 'none' : 'auto'
+  }
+
   return (
     <Box
       sx={{
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: '#f6f7fb',
+        background: 'linear-gradient(180deg, #F6F7FB 0%, #EEF0FF 100%)',
         px: { xs: 3, md: 6, lg: 10 },
-        py: { xs: 4, md: 6 },
-        gap: 4
+        pt: { xs: 5, md: 8 },
+        pb: { xs: 4, md: 6 },
+        gap: 4,
+        overflow: 'hidden'
       }}
     >
-      {/* Logo Section */}
+      {/* Vạch gradient trên cùng */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#6161FF] via-[#C05AFD] to-[#FF9AD5]" />
+
       <div className="flex justify-center items-center">
-        <div
-          className="flex max-w-7xl gap-8 flex-col w-full"
-          style={{
-            transition: 'all 0.2s ease',
-            filter: isChoice ? 'blur(4px) brightness(0.8)' : 'none',
-            opacity: isChoice ? 0.8 : 1
-          }}
-        >
-          <img src={Brand} alt="" className="max-h-8 w-fit" />
+        <div className="flex max-w-7xl gap-10 flex-col w-full" style={blurStyle}>
+          <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
+            <img src={Brand} alt="" className="max-h-8 w-fit" />
+            <div className="text-[14px] font-light text-[#5B5B7A] pt-3 max-w-[360px]">
+              Nơi công việc ví von như là một cơn gió. Nơi nào có gió, nơi đó có Wednesday
+            </div>
+          </motion.div>
 
           {/* Main Footer Content - Grid Layout */}
-          <Box className="flex flex-1">
-            <Box
-              sx={{
-                display: 'flex',
-                width: '100%',
-                justifyContent: 'space-between'
-              }}
-            >
-              {footerData.columns.map((column, index) => (
-                <Box key={index}>
-                  {column.title && (
-                    <Typography
-                      sx={{
-                        fontSize: 14,
-                        fontWeight: 600,
-                        color: '#323338',
-                        mb: 2,
-                        lineHeight: 1.4
-                      }}
-                    >
-                      {column.title}
+          <motion.div
+            className="grid grid-cols-2 md:grid-cols-4 gap-8"
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={scrollViewport}
+          >
+            {footerData.columns.map((column, index) => (
+              <motion.div key={index} variants={staggerItemVariants}>
+                <Typography sx={{ fontSize: 14, fontWeight: 700, color: '#1F1F3D', mb: 2, lineHeight: 1.4 }}>
+                  {column.title}
+                </Typography>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
+                  {column.links.map((link, linkIndex) => (
+                    <Typography key={linkIndex} sx={linkSx}>
+                      {link.label}
                     </Typography>
-                  )}
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
-                    {column.links.map((link, linkIndex) => (
-                      <Typography
-                        key={linkIndex}
-                        sx={{
-                          fontSize: 13,
-                          color: '#676879',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 0.5,
-                          cursor: 'default',
-                          transition: 'color 0.2s',
-                          lineHeight: 1.5,
-                          '&:hover': {
-                            color: '#323338'
-                          }
-                        }}
-                      >
-                        {link.label}
-                      </Typography>
-                    ))}
-                  </Box>
-
-                  {column.extraSection && (
-                    <Box sx={{ mt: 3 }}>
-                      <Typography
-                        sx={{
-                          fontSize: 14,
-                          fontWeight: 600,
-                          color: '#323338',
-                          mb: 2,
-                          lineHeight: 1.4
-                        }}
-                      >
-                        {column.extraSection.title}
-                      </Typography>
-                      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
-                        {column.extraSection.links.map((link, linkIndex) => (
-                          <Typography
-                            key={linkIndex}
-                            sx={{
-                              fontSize: 13,
-                              color: '#676879',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 0.5,
-                              cursor: 'default',
-                              transition: 'color 0.2s',
-                              lineHeight: 1.5,
-                              '&:hover': {
-                                color: '#323338'
-                              }
-                            }}
-                          >
-                            {link.label}
-                          </Typography>
-                        ))}
-                      </Box>
-                    </Box>
-                  )}
+                  ))}
                 </Box>
-              ))}
-            </Box>
-          </Box>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
       <div
-        className="w-full h-[1px] bg-[#E5E7EB] max-w-7xl mx-auto"
-        style={{
-          transition: 'all 0.2s ease',
-          filter: isChoice ? 'blur(4px) brightness(0.8)' : 'none',
-          opacity: isChoice ? 0.8 : 1
-        }}
+        className="w-full h-[1px] max-w-7xl mx-auto bg-gradient-to-r from-transparent via-[#D0D4F7] to-transparent"
+        style={blurStyle}
       />
 
       {/* Bottom Section */}
@@ -202,229 +173,71 @@ export default function Footer({ isChoice }) {
             alignItems: 'flex-start',
             flexWrap: 'wrap',
             gap: 3,
-            pt: 4,
-            '& > *': {
-              transition: 'all 0.2s ease',
-              filter: isChoice ? 'blur(4px) brightness(0.8)' : 'none',
-              opacity: isChoice ? 0.8 : 1,
-              pointerEvents: isChoice ? 'none' : 'auto'
-            },
             maxWidth: '1280px',
             width: '100%',
-            mx: 'auto'
+            mx: 'auto',
+            ...blurStyle
           }}
         >
           {/* Left Section */}
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, flex: 1, minWidth: '280px' }}>
-            {/* Language & Social Icons Row */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
-              {/* Social Icons */}
-              <Box sx={{ display: 'flex', gap: 0.5, ml: 1 }}>
+            {/* Social Icons */}
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+              {socials.map((social, index) => (
                 <IconButton
+                  key={index}
                   size="small"
                   sx={{
-                    bgcolor: 'transparent',
+                    bgcolor: '#FFFFFF',
                     color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
+                    width: 36,
+                    height: 36,
+                    boxShadow: '0 4px 12px -6px rgba(31, 31, 61, 0.25)',
+                    transition: 'all 0.25s ease',
+                    '&:hover': { bgcolor: social.color, color: '#FFFFFF', transform: 'translateY(-3px)' }
                   }}
-                  onClick={() => window.open('https://www.reddit.com/', '_blank')}
+                  onClick={() => window.open(social.url, '_blank')}
                 >
-                  <RedditIcon sx={{ fontSize: 18 }} />
+                  {social.icon}
                 </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://www.linkedin.com/', '_blank')}
-                >
-                  <LinkedInIcon sx={{ fontSize: 18 }} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://www.facebook.com/', '_blank')}
-                >
-                  <FacebookIcon sx={{ fontSize: 18 }} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://www.youtube.com/', '_blank')}
-                >
-                  <YouTubeIcon sx={{ fontSize: 18 }} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://twitter.com/', '_blank')}
-                >
-                  <XIcon sx={{ fontSize: 18 }} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://www.instagram.com/', '_blank')}
-                >
-                  <InstagramIcon sx={{ fontSize: 18 }} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  sx={{
-                    bgcolor: 'transparent',
-                    color: '#676879',
-                    width: 32,
-                    height: 32,
-                    transition: 'all 0.2s',
-                    '&:hover': {
-                      bgcolor: '#e6e9ef',
-                      color: '#323338'
-                    }
-                  }}
-                  onClick={() => window.open('https://www.tiktok.com/', '_blank')}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
-                  </svg>
-                </IconButton>
-              </Box>
+              ))}
             </Box>
 
             {/* Legal Links */}
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', fontSize: 13 }}>
-              <Typography
-                sx={{
-                  color: '#676879',
-                  cursor: 'default',
-                  transition: 'color 0.2s',
-                  '&:hover': { color: '#323338' }
-                }}
-              >
-                Legal
-              </Typography>
-              <span style={{ color: '#d0d4e4' }}>|</span>
-              <Typography
-                sx={{
-                  color: '#676879',
-                  cursor: 'default',
-                  transition: 'color 0.2s',
-                  '&:hover': { color: '#323338' }
-                }}
-              >
-                Terms of Service
-              </Typography>
-              <span style={{ color: '#d0d4e4' }}>|</span>
-              <Typography
-                sx={{
-                  color: '#676879',
-                  cursor: 'default',
-                  transition: 'color 0.2s',
-                  '&:hover': { color: '#323338' }
-                }}
-              >
-                Privacy policy
-              </Typography>
-              <span style={{ color: '#d0d4e4' }}>|</span>
-              <Typography
-                sx={{
-                  color: '#676879',
-                  cursor: 'default',
-                  transition: 'color 0.2s',
-                  '&:hover': { color: '#323338' }
-                }}
-              >
-                Your privacy choices
-              </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
+              {legalLinks.map((label, index) => (
+                <Box key={label} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  {index > 0 && <span style={{ color: '#d0d4e4' }}>|</span>}
+                  <Typography sx={{ ...linkSx, '&:hover': { color: '#6161FF' } }}>{label}</Typography>
+                </Box>
+              ))}
             </Box>
 
             {/* Copyright */}
             <Typography sx={{ fontSize: 12, color: '#676879', mt: 1 }}>All Rights Reserved © wednesday.com</Typography>
 
             {/* Accessibility Statement */}
-            <Typography
-              sx={{
-                fontSize: 12,
-                color: '#676879',
-                cursor: 'default',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 0.5,
-                transition: 'color 0.2s',
-                '&:hover': { color: '#323338' }
-              }}
-            >
-              <span>Accessibility statement</span>
+            <Typography sx={{ ...linkSx, fontSize: 12, '&:hover': { color: '#6161FF' } }}>
+              Accessibility statement
             </Typography>
           </Box>
 
           {/* Right Section - App Download Buttons */}
           <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-            <img
-              className="cursor-pointer h-[40px] w-auto transition-transform hover:scale-105"
-              src={GooglePlay}
-              alt="Google Play"
-              onClick={() => window.open('https://play.google.com/store', '_blank')}
-            />
-            <img
-              className="cursor-pointer h-[40px] w-auto transition-transform hover:scale-105"
-              src={AppStore}
-              alt="App Store"
-              onClick={() => window.open('https://apps.apple.com/', '_blank')}
-            />
+            {[
+              { src: GooglePlay, alt: 'Google Play', url: 'https://play.google.com/store' },
+              { src: AppStore, alt: 'App Store', url: 'https://apps.apple.com/' }
+            ].map((app) => (
+              <motion.img
+                key={app.alt}
+                className="cursor-pointer h-[40px] w-auto rounded-lg"
+                src={app.src}
+                alt={app.alt}
+                whileHover={{ y: -3, scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => window.open(app.url, '_blank')}
+              />
+            ))}
           </Box>
         </Box>
       </div>
