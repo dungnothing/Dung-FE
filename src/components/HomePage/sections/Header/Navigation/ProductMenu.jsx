@@ -5,9 +5,9 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import MenuButton from './MenuButton'
 
 const leftPanelItems = [
-  { icon: <DashboardIcon sx={{ width: '16px', height: '16px' }} />, label: 'Bảng điều khiển' },
-  { icon: <ElectricBoltIcon sx={{ width: '16px', height: '16px' }} />, label: 'Tích hợp' },
-  { icon: <AutoAwesomeIcon sx={{ width: '16px', height: '16px' }} />, label: 'Tự động hóa' }
+  { icon: <DashboardIcon sx={{ width: '16px', height: '16px' }} />, label: 'Bảng điều khiển', path: '/platform/dashboard' },
+  { icon: <ElectricBoltIcon sx={{ width: '16px', height: '16px' }} />, label: 'Tích hợp', path: '/platform/integrations' },
+  { icon: <AutoAwesomeIcon sx={{ width: '16px', height: '16px' }} />, label: 'Tự động hóa', path: '/platform/automations' }
 ]
 
 const rightPanelItems = [

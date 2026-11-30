@@ -9,6 +9,7 @@ import GoogleCallback from '~/components/Auth/sign-in/GoogleCallback'
 import { useFetchUserInfo } from './helpers/hooks/useFetchUserInfo'
 import MainPage from '~/components/HomePage/MainPage'
 import HelpCenter from '~/components/HomePage/HelpCenter'
+import PlatformPage from '~/components/HomePage/platform/PlatformPage'
 import MainBoard from '~/components/Dashboard/DashboardContent/MainBoard/MainBoard'
 import Template from '~/components/Dashboard/DashboardContent/Template/Template'
 import Task from '~/components/Dashboard/DashboardContent/Task/Task'
@@ -29,6 +30,7 @@ function AppRoutes() {
         <Route element={<HomeLayout />}>
           <Route index element={<MainPage />} />
           <Route path="help-center" element={<HelpCenter />} />
+          <Route path="platform/:slug" element={<PlatformPage />} />
         </Route>
         <Route path="/sign-up" element={<SignUp />} />
         <Route path="/sign-in" element={<SignIn />} />
