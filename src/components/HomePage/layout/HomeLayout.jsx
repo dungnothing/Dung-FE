@@ -1,12 +1,18 @@
 import { Box, Divider } from '@mui/material'
 import Header from '../sections/Header/Header'
 import Footer from '../sections/Footer/Footer'
-import { useState, useRef } from 'react'
-import { Outlet } from 'react-router-dom'
+import { useState, useRef, useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
 
 function HomeLayout() {
   const [isChoice, setIsChoice] = useState(false)
   const onTopRef = useRef(null)
+  const { pathname } = useLocation()
+
+  // Đổi trang thì về đầu trang ngay, không cuộn mượt từ vị trí cũ
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname])
 
   return (
     <Box

@@ -10,7 +10,7 @@ import AlarmIcon from '@mui/icons-material/Alarm'
 import LockIcon from '@mui/icons-material/Lock'
 import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { DashboardVisual } from './PlatformVisuals'
-import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
+import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL, accentAt, tint } from './PlatformShared'
 import { gutter } from '~/components/HomePage/layout/gutter'
 
 const features = [
@@ -32,7 +32,7 @@ function DashboardPage() {
   const navigate = useNavigate()
 
   return (
-    <PageShell slug="dashboard">
+    <PageShell>
       {/* Hero ở giữa */}
       <Box
         sx={{
@@ -142,7 +142,7 @@ function DashboardPage() {
           whileInView="visible"
           viewport={scrollViewport}
         >
-          {features.map((feature) => (
+          {features.map((feature, i) => (
             <motion.div key={feature.title} variants={staggerItemVariants} whileHover={{ y: -6 }}>
               <Box
                 sx={{
@@ -153,10 +153,13 @@ function DashboardPage() {
                   transition: 'all 0.3s ease',
                   '& .feature-icon': { transition: 'all 0.3s ease' },
                   '&:hover': { bgcolor: '#FFFFFF', boxShadow: '0 20px 40px -20px rgba(31, 31, 61, 0.3)' },
-                  '&:hover .feature-icon': { bgcolor: '#6161FF', color: '#FFFFFF' }
+                  '&:hover .feature-icon': { bgcolor: accentAt(i), color: '#FFFFFF' }
                 }}
               >
-                <div className="feature-icon w-12 h-12 rounded-xl bg-[#F0F3FF] text-[#6161FF] flex items-center justify-center">
+                <div
+                  className="feature-icon w-12 h-12 rounded-xl flex items-center justify-center"
+                  style={{ backgroundColor: tint(accentAt(i)), color: accentAt(i) }}
+                >
                   {feature.icon}
                 </div>
                 <div className="text-[18px] font-semibold text-[#1F1F3D] pt-4">{feature.title}</div>

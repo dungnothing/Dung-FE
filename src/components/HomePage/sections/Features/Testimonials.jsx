@@ -1,5 +1,8 @@
 import Slider from 'react-slick'
-import { Box } from '@mui/material'
+import { Box, IconButton } from '@mui/material'
+import { useRef } from 'react'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import { motion } from 'motion/react'
 import TestimonialSlide from './TestimonialSlide'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
@@ -38,12 +41,29 @@ const settings = {
   dots: true,
   infinite: true,
   speed: 500,
-  arrows: true,
+  arrows: false,
   slidesToShow: 1,
   slidesToScroll: 1
 }
 
+// Nút mũi tên trắng, cùng kiểu với dải thẻ tính năng
+const arrowSx = {
+  display: { xs: 'none', md: 'flex' },
+  position: 'absolute',
+  top: 'calc(50% - 16px)',
+  zIndex: 2,
+  width: 48,
+  height: 48,
+  bgcolor: '#FFFFFF',
+  color: '#1F1F3D',
+  boxShadow: '0 8px 24px rgba(31, 31, 61, 0.15)',
+  transition: 'all 0.25s ease',
+  '&:hover': { bgcolor: '#6161FF', color: '#FFFFFF' }
+}
+
 function NoiPhet() {
+  const sliderRef = useRef(null)
+
   return (
     <motion.div
       variants={fadeUpVariants}
@@ -69,33 +89,30 @@ function NoiPhet() {
           '& .slick-dots li button:before': { display: 'none' },
           '& .slick-dots li.slick-active button': {
             width: '28px',
-            background: 'linear-gradient(90deg, #6161FF, #C05AFD)'
+            background: 'linear-gradient(90deg, #6161FF, #8A5CFF)'
           },
-          '& .slick-prev, & .slick-next': {
-            display: { xs: 'none !important', lg: 'block !important' },
-            width: '44px',
-            height: '44px',
-            borderRadius: '99px',
-            bgcolor: '#FFFFFF',
-            boxShadow: '0 8px 24px rgba(97, 97, 255, 0.2)',
-            zIndex: 2,
-            transition: 'transform 0.2s ease'
-          },
-          '& .slick-prev:hover, & .slick-next:hover, & .slick-prev:focus, & .slick-next:focus': {
-            bgcolor: '#FFFFFF'
-          },
-          '& .slick-prev:hover, & .slick-next:hover': { transform: 'translateY(-50%) scale(1.1)' },
-          '& .slick-prev': { left: '-40px' },
-          '& .slick-next': { right: '-40px' },
-          '& .slick-prev:before, & .slick-next:before': { color: '#6161FF', fontSize: '24px', opacity: 1 },
           '& .slick-slide > div': { px: 4, pt: 2, pb: 6 }
         }}
       >
-        <Slider {...settings} className="custom-slick">
-          {testimonials.map((item, index) => (
-            <TestimonialSlide key={index} {...item} />
-          ))}
-        </Slider>
+        <Box sx={{ position: 'relative' }}>
+          <Slider ref={sliderRef} {...settings} className="custom-slick">
+            {testimonials.map((item, index) => (
+              <TestimonialSlide key={index} {...item} />
+            ))}
+          </Slider>
+          <IconButton
+            sx={{ ...arrowSx, left: 0, transform: 'translateY(-50%)' }}
+            onClick={() => sliderRef.current?.slickPrev()}
+          >
+            <ArrowBackIcon sx={{ fontSize: 22 }} />
+          </IconButton>
+          <IconButton
+            sx={{ ...arrowSx, right: 0, transform: 'translateY(-50%)' }}
+            onClick={() => sliderRef.current?.slickNext()}
+          >
+            <ArrowForwardIcon sx={{ fontSize: 22 }} />
+          </IconButton>
+        </Box>
       </Box>
     </motion.div>
   )

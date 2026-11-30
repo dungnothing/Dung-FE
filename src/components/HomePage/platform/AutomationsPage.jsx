@@ -10,7 +10,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy'
 import LibraryBooksIcon from '@mui/icons-material/LibraryBooks'
 import { fadeUpVariants, fadeRightVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { RecipeCard, TemplatesCard } from './PlatformVisuals'
-import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
+import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL, accentAt, tint } from './PlatformShared'
 import { gutter } from '~/components/HomePage/layout/gutter'
 
 const steps = [
@@ -38,7 +38,7 @@ function AutomationsPage() {
   const navigate = useNavigate()
 
   return (
-    <PageShell slug="automations">
+    <PageShell>
       {/* Hero nền tối */}
       <Box
         sx={{
@@ -165,12 +165,17 @@ function AutomationsPage() {
             whileInView="visible"
             viewport={scrollViewport}
           >
-            {features.map((feature) => (
+            {features.map((feature, i) => (
               <div
                 key={feature.title}
                 className="group rounded-2xl p-5 bg-[#F6F7FB] transition-all duration-300 hover:bg-white hover:shadow-[0_20px_40px_-20px_rgba(31,31,61,0.3)] hover:-translate-y-1"
               >
-                <div className="text-[#6161FF] transition-colors duration-300">{feature.icon}</div>
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  style={{ backgroundColor: tint(accentAt(i)), color: accentAt(i) }}
+                >
+                  {feature.icon}
+                </div>
                 <div className="text-[16px] font-semibold text-[#1F1F3D] pt-2">
                   {feature.title}
                 </div>

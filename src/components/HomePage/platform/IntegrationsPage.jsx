@@ -27,7 +27,7 @@ function IntegrationsPage() {
   const navigate = useNavigate()
 
   return (
-    <PageShell slug="integrations">
+    <PageShell>
       {/* Hero chia đôi: chữ trái, quỹ đạo ứng dụng phải */}
       <Box
         sx={{

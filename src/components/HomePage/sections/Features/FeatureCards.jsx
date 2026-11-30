@@ -82,40 +82,18 @@ const settings = {
   dots: false,
   infinite: true,
   speed: 400,
-  slidesToShow: 5,
+  slidesToShow: 4,
   slidesToScroll: 1,
   arrows: false,
-  centerMode: true,
-  centerPadding: '0',
   responsive: [
-    {
-      breakpoint: 1500,
-      settings: {
-        slidesToShow: 4
-      }
-    },
-    {
-      breakpoint: 1200,
-      settings: {
-        slidesToShow: 3
-      }
-    },
-    {
-      breakpoint: 900,
-      settings: {
-        slidesToShow: 2
-      }
-    },
-    {
-      breakpoint: 600,
-      settings: {
-        slidesToShow: 1,
-        centerMode: false,
-        centerPadding: '0px'
-      }
-    }
+    { breakpoint: 1100, settings: { slidesToShow: 3 } },
+    { breakpoint: 820, settings: { slidesToShow: 2 } },
+    { breakpoint: 560, settings: { slidesToShow: 1 } }
   ]
 }
+
+// Mép trái/phải của khung nội dung, trùng với các section khác
+const edge = { xs: '16px', md: '32px', lg: gutter(32) }
 
 // Nút mũi tên trắng nổi
 const arrowButtonSx = {
@@ -138,11 +116,9 @@ function CardArrow() {
       <Box
         sx={{
           width: '100%',
-          p: 4,
-          // Băng thẻ tràn rộng nhưng dừng ở 1600px trên màn siêu rộng
-          px: { lg: gutter(32, 1600) },
+          py: 4,
+          px: edge,
           position: 'relative',
-          '& .slick-list': { margin: 0 },
           '& .slick-slide': {
             padding: '0 10px',
             boxSizing: 'border-box',
@@ -150,13 +126,16 @@ function CardArrow() {
             justifyContent: 'center'
           },
           // slick centerMode ghi đè padding của .slick-list → chừa chỗ cho card nhấc lên + bóng ở đây
-          '& .slick-slide > div': { display: 'flex', justifyContent: 'center', pt: 3, pb: 6 }
+          '& .slick-slide > div': { width: '100%', display: 'flex', justifyContent: 'center', pt: 3, pb: 6, '& > div': { width: '100%' } }
         }}
       >
+        <div className="overflow-hidden">
+          <div className="-mx-[10px]">
         <Slider ref={sliderRef} {...settings}>
           {cardData.map((card, index) => (
             <div key={index}>
               <motion.div
+                className="w-full"
                 whileHover={{ y: -10 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 onMouseEnter={() => setHoveredCard(index)}
@@ -164,9 +143,8 @@ function CardArrow() {
               >
                 <Card
                   sx={{
-                    width: '314px',
+                    width: '100%',
                     height: '350px',
-                    minWidth: '250px',
                     borderRadius: '20px',
                     p: 4,
                     position: 'relative',
@@ -261,43 +239,21 @@ function CardArrow() {
             </div>
           ))}
         </Slider>
+          </div>
+        </div>
 
-        <Box
-          sx={{
-            width: { xs: '100px', lg: '200px' },
-            position: 'absolute',
-            top: 0,
-            bottom: 0,
-            left: { xs: 0, lg: gutter(0, 1600) },
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, #FFF 100%)',
-            zIndex: 2
-          }}
+        <IconButton
+          sx={{ ...arrowButtonSx, position: 'absolute', top: 'calc(50% - 12px)', left: edge, transform: 'translate(-50%, -50%)', zIndex: 2, '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(-50%, -50%) scale(1.1)' } }}
+          onClick={() => sliderRef.current?.slickPrev()}
         >
-          <IconButton sx={arrowButtonSx} onClick={() => sliderRef.current?.slickPrev()}>
-            <ArrowBackIcon sx={{ fontSize: '26px' }} />
-          </IconButton>
-        </Box>
-        <Box
-          sx={{
-            width: { xs: '100px', lg: '200px' },
-            position: 'absolute',
-            top: 0,
-            bottom: 0,
-            right: { xs: 0, lg: gutter(0, 1600) },
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(270deg, #FFF 0%, rgba(255, 255, 255, 0) 90%)',
-            zIndex: 2
-          }}
+          <ArrowBackIcon sx={{ fontSize: '26px' }} />
+        </IconButton>
+        <IconButton
+          sx={{ ...arrowButtonSx, position: 'absolute', top: 'calc(50% - 12px)', right: edge, transform: 'translate(50%, -50%)', zIndex: 2, '&:hover': { ...arrowButtonSx['&:hover'], transform: 'translate(50%, -50%) scale(1.1)' } }}
+          onClick={() => sliderRef.current?.slickNext()}
         >
-          <IconButton sx={arrowButtonSx} onClick={() => sliderRef.current?.slickNext()}>
-            <ArrowForwardIcon sx={{ fontSize: '26px' }} />
-          </IconButton>
-        </Box>
+          <ArrowForwardIcon sx={{ fontSize: '26px' }} />
+        </IconButton>
       </Box>
     </motion.div>
   )

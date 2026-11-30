@@ -1,23 +1,27 @@
 import { Box, Button } from '@mui/material'
 import { useOutletContext } from 'react-router-dom'
-import { useEffect } from 'react'
+import { motion } from 'motion/react'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 
 export const ease = [0.22, 1, 0.36, 1]
 export const CONSULT_URL = 'https://web.facebook.com/dungvhtb'
+// Màu nhấn lấy từ thẻ tính năng ở trang chủ, dùng ở dạng nền nhạt + icon
+export const ACCENTS = ['#6161FF', '#1FB5D8', '#00B36B', '#FF596D']
+export const accentAt = (i) => ACCENTS[i % ACCENTS.length]
+export const tint = (color) => `${color}1A`
+
 export const gradientText = 'bg-gradient-to-r from-[#6161FF] to-[#8A5CFF] bg-clip-text text-transparent'
 
-// Khung chung: chừa chỗ cho header, làm mờ khi menu mở, cuộn lên đầu khi đổi trang
-export function PageShell({ slug, children }) {
+// Khung chung: chừa chỗ cho header, làm mờ khi menu mở, hiện dần khi vào trang
+export function PageShell({ children }) {
   const isChoice = useOutletContext()
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [slug])
 
   return (
     <Box
-      component="main"
+      component={motion.main}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease }}
       sx={{
         width: '100%',
         pt: 8,

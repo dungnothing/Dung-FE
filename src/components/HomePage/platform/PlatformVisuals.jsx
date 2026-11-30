@@ -10,6 +10,8 @@ import TaskAltIcon from '@mui/icons-material/TaskAlt'
 import ScheduleIcon from '@mui/icons-material/Schedule'
 import GroupIcon from '@mui/icons-material/Group'
 
+import { accentAt, tint } from './PlatformShared'
+
 const ease = [0.22, 1, 0.36, 1]
 
 const cardSx = {
@@ -81,7 +83,10 @@ export function DashboardVisual() {
             <Box sx={cardSx}>
               <div className="flex items-center justify-between">
                 <div className="text-[14px] text-[#5B5B7A]">{stat.label}</div>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F0F3FF] text-[#6161FF]">
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: tint(accentAt(i)), color: accentAt(i) }}
+                >
                   {stat.icon}
                 </div>
               </div>
@@ -138,7 +143,8 @@ export function DashboardVisual() {
                 </div>
                 <div className="h-2 rounded-full bg-[#F0F3FF] overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-[#6161FF] to-[#8A5CFF]"
+                    className="h-full rounded-full"
+                    style={{ backgroundColor: accentAt(i) }}
                     initial={{ width: 0 }}
                     whileInView={{ width: `${team.progress}%` }}
                     viewport={{ once: true }}
@@ -250,8 +256,8 @@ export function IntegrationsVisual() {
 
 const recipeSteps = [
   { tag: 'Khi', text: 'Thẻ được chuyển sang cột “Hoàn thành”', icon: <BoltIcon />, color: '#6161FF' },
-  { tag: 'Thì', text: 'Gửi thông báo cho người tạo thẻ', icon: <NotificationsActiveIcon />, color: '#6F5EFF' },
-  { tag: 'Và', text: 'Chuyển thẻ vào bảng “Lưu trữ” sau 7 ngày', icon: <DriveFileMoveIcon />, color: '#8A5CFF' }
+  { tag: 'Thì', text: 'Gửi thông báo cho người tạo thẻ', icon: <NotificationsActiveIcon />, color: '#1FB5D8' },
+  { tag: 'Và', text: 'Chuyển thẻ vào bảng “Lưu trữ” sau 7 ngày', icon: <DriveFileMoveIcon />, color: '#00B36B' }
 ]
 
 const automationTemplates = [
