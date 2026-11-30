@@ -7,6 +7,15 @@ import { ButtonStyle } from '~/styles/ButtonStyle'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Brand from '~/assets/image-app/brand.png'
 
+// Nút menu trên header: giữ màu tím khi menu đang mở
+const navButtonSx = (active) => ({
+  ...ButtonStyle,
+  textTransform: 'none',
+  gap: '2px',
+  transition: 'all 0.2s ease',
+  ...(active && { color: '#5034FF', backgroundColor: '#F0F3FF' })
+})
+
 function Header({ setIsChoice, onTopRef }) {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -65,13 +74,21 @@ function Header({ setIsChoice, onTopRef }) {
       >
         {/* Bên trái - Logo và Navigation */}
         <Box ref={buttonWrapperRef} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Button disableRipple onClick={() => navigate('/')} sx={{ '&:hover': { backgroundColor: 'transparent' } }}>
+          <Button
+            disableRipple
+            onClick={() => navigate('/')}
+            sx={{
+              '& img': { transition: 'transform 0.3s ease' },
+              '&:hover': { backgroundColor: 'transparent' },
+              '&:hover img': { transform: 'scale(1.05)' }
+            }}
+          >
             <img src={Brand} alt="" className="max-h-8" />
           </Button>
 
           <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 2 }}>
             <Box ref={buttonRef}>
-              <Button ref={buttonRef} onClick={() => handleMenuOpen('intro')} sx={ButtonStyle}>
+              <Button ref={buttonRef} onClick={() => handleMenuOpen('intro')} sx={navButtonSx(activeMenu === 'intro')}>
                 Sản phẩm
                 <KeyboardArrowDownIcon
                   sx={{
@@ -83,7 +100,7 @@ function Header({ setIsChoice, onTopRef }) {
               </Button>
             </Box>
 
-            <Button disableRipple sx={ButtonStyle} onClick={() => handleMenuOpen('feature')}>
+            <Button disableRipple sx={navButtonSx(activeMenu === 'feature')} onClick={() => handleMenuOpen('feature')}>
               Tính năng
               <KeyboardArrowDownIcon
                 sx={{
@@ -94,7 +111,7 @@ function Header({ setIsChoice, onTopRef }) {
               />
             </Button>
 
-            <Button disableRipple sx={ButtonStyle} onClick={() => handleMenuOpen('contact')}>
+            <Button disableRipple sx={navButtonSx(activeMenu === 'contact')} onClick={() => handleMenuOpen('contact')}>
               Tài nguyên
               <KeyboardArrowDownIcon
                 sx={{
@@ -117,6 +134,9 @@ function Header({ setIsChoice, onTopRef }) {
               fontSize: { lg: '14px', xs: '12px' },
               borderRadius: '999px',
               p: 0,
+                textTransform: 'none',
+              fontWeight: 500,
+              transition: 'all 0.2s ease',
               '&:hover': {
                 color: '#5034FF',
                 backgroundColor: '#F0F3FF'
@@ -135,6 +155,8 @@ function Header({ setIsChoice, onTopRef }) {
               fontSize: { lg: '14px', xs: '12px' },
               borderRadius: '999px',
               background: 'linear-gradient(90deg, #6161FF 0%, #8A5CFF 100%)',
+              textTransform: 'none',
+              fontWeight: 600,
               boxShadow: '0 8px 20px -8px rgba(97, 97, 255, 0.6)',
               p: 0,
               color: 'white',

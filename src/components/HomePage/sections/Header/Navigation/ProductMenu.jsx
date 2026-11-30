@@ -20,12 +20,16 @@ const rightPanelItems = [
 const productButtonStyle = {
   width: '50%',
   color: '#333446',
-  opacity: 0.8,
-  '&:hover': {
-    backgroundColor: '#F0F3FF'
-  },
+  textTransform: 'none',
   justifyContent: 'flex-start',
-  gap: '8px'
+  gap: '12px',
+  px: 1.5,
+  py: 1,
+  borderRadius: '12px',
+  transition: 'all 0.2s ease',
+  '& img': { transition: 'transform 0.3s ease' },
+  '&:hover': { backgroundColor: '#F0F3FF', color: '#5034FF' },
+  '&:hover img': { transform: 'scale(1.1) rotate(-3deg)' }
 }
 
 function ProductMenu({ onClose }) {
@@ -42,23 +46,27 @@ function ProductMenu({ onClose }) {
           pr: 8
         }}
       >
-        <div className="text-[20px] font-light text-[#333446]">Các nền tảng</div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8A8AA8]">Các nền tảng</div>
         {leftPanelItems.map((item, index) => (
           <MenuButton key={index} title={item.label} icon={item.icon} path={item.path} onClose={onClose} />
         ))}
       </Box>
 
-      <Divider orientation="vertical" variant="middle" flexItem />
+      <Divider orientation="vertical" variant="middle" flexItem sx={{ borderColor: '#ECEEFB' }} />
 
       {/* Bên phải - Products */}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '20px', pl: 6, pr: 8, width: '65%' }}>
-        <div className="text-[20px] font-light text-[#333446]">Sản phẩm</div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8A8AA8]">Sản phẩm</div>
         {[...Array(Math.ceil(rightPanelItems.length / 2))].map((_, rowIndex) => (
           <Box key={rowIndex} sx={{ display: 'flex', gap: 2 }}>
             {rightPanelItems.slice(rowIndex * 2, rowIndex * 2 + 2).map((item, index) => (
               <Button key={index} disableRipple sx={productButtonStyle} onClick={onClose}>
-                <img src={item.image} alt={item.label} className="w-[30px] h-[30px]" />
-                <span className="font-normal">{item.label}</span>
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="w-[40px] h-[40px] rounded-lg object-cover shadow-[0_6px_14px_-8px_rgba(31,31,61,0.5)]"
+                />
+                <span className="text-[15px] font-medium">{item.label}</span>
               </Button>
             ))}
           </Box>

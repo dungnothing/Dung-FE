@@ -8,6 +8,15 @@ import SolutionMenu from './SolutionMenu'
 import ResourceMenu from './ResourceMenu'
 import { useNavigate } from 'react-router-dom'
 
+// Nút ở thanh dưới menu: mũi tên trượt khi hover
+const navActionSx = {
+  ...ButtonStyle,
+  gap: '6px',
+  textTransform: 'none',
+  '& svg': { transition: 'transform 0.2s ease' },
+  '&:hover svg': { transform: 'translateX(3px)' }
+}
+
 function NavMenu({ open, onClose, introOpen, featureOpen, contactOpen, triggerRef }) {
   const menuRef = useRef(null)
   const navigate = useNavigate()
@@ -27,7 +36,7 @@ function NavMenu({ open, onClose, introOpen, featureOpen, contactOpen, triggerRe
         ref={menuRef}
         sx={{
           position: 'fixed',
-          top: '60px',
+          top: '68px',
           right: 0,
           left: '50%',
           transform: 'translateX(-50%)',
@@ -60,21 +69,26 @@ function NavMenu({ open, onClose, introOpen, featureOpen, contactOpen, triggerRe
         </motion.div>
 
         {/* Bottom Action Bar */}
-        <Box className="h-full bg-[#F0F3FF] flex items-center">
-          <Box className="flex gap-1 justify-end m-3 w-full">
-            <Button disableRipple sx={ButtonStyle} onClick={() => navigate('/sign-in')}>
+        <Box className="h-full bg-gradient-to-r from-[#F0F3FF] to-[#F7EEFF] flex items-center border-t border-[#ECEEFB]">
+          <Box className="flex gap-1 justify-between items-center mx-8 my-3 w-full">
+            <div className="text-[14px] text-[#5B5B7A] font-light hidden md:block">
+              Nơi nào có gió, nơi đó có <span className="font-semibold text-[#6161FF]">Wednesday</span>
+            </div>
+            <Box className="flex gap-1 items-center">
+            <Button disableRipple sx={navActionSx} onClick={() => navigate('/sign-in')}>
               Bắt đầu trải nghiệm
               <ArrowForwardIcon sx={{ fontSize: '16px' }} />
             </Button>
             <Divider orientation="vertical" flexItem sx={{ borderColor: '#DADCE0' }} />
             <Button
               disableRipple
-              sx={ButtonStyle}
+              sx={navActionSx}
               onClick={() => window.open('https://web.facebook.com/dungvhtb', '_blank')}
             >
               Cần tư vấn
               <ArrowForwardIcon sx={{ fontSize: '16px' }} />
             </Button>
+            </Box>
           </Box>
         </Box>
       </Paper>

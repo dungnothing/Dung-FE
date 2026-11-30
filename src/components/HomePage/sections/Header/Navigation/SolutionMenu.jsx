@@ -19,16 +19,16 @@ function SolutionMenu() {
           pr: 8
         }}
       >
-        <div className="text-[20px] font-inter font-light text-[#333446]">Quy mô</div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8A8AA8]">Quy mô</div>
         <MenuButton title="Doanh nghiệp" icon={<BusinessIcon />} />
         <MenuButton title="Cá nhân" icon={<PersonIcon />} />
       </Box>
 
-      <Divider orientation="vertical" variant="middle" flexItem />
+      <Divider orientation="vertical" variant="middle" flexItem sx={{ borderColor: '#ECEEFB' }} />
 
       {/* Giữa - Các tính năng */}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '20px', pl: 6, pr: 8, width: '45%' }}>
-        <div className="text-[20px] font-inter font-light text-[#333446]">Các tính năng</div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8A8AA8]">Các tính năng</div>
         <Box sx={{ display: 'flex', gap: 2, width: '100%' }}>
           <MenuButton title="Marketing" icon={<MarketingIcon />} />
           <MenuButton title="Bán hàng" icon={<SaleIcon />} />
@@ -43,11 +43,11 @@ function SolutionMenu() {
         </Box>
       </Box>
 
-      <Divider orientation="vertical" variant="middle" flexItem />
+      <Divider orientation="vertical" variant="middle" flexItem sx={{ borderColor: '#ECEEFB' }} />
 
       {/* Bên phải - Khác */}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '20px', pl: 4, pr: 4, width: '25%' }}>
-        <div className="text-[20px] font-inter font-light text-[#333446]">Khác</div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8A8AA8]">Khác</div>
         <MenuButton title="Buôn bán" icon={<RetailIcon />} />
         <MenuButton title="Đa phương tiện" icon={<MediaIcon />} />
       </Box>
