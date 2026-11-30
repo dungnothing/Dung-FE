@@ -1,5 +1,5 @@
 import { Box, Paper } from '@mui/material'
-import { motion } from 'motion/react'
+import { motion, AnimatePresence } from 'motion/react'
 import { useRef, useState } from 'react'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
@@ -107,7 +107,7 @@ function Table() {
       <Box className="flex gap-8 flex-col lg:flex-row lg:items-center">
         {/* Left Menu */}
         <motion.div
-          className="w-full lg:w-1/3 flex flex-col gap-3 justify-center"
+          className="w-full lg:w-1/3 flex flex-col gap-2 justify-center"
           variants={fadeLeftVariants}
           initial="hidden"
           whileInView="visible"
@@ -120,43 +120,55 @@ function Table() {
                 key={index}
                 onClick={() => handleTabClick(index)}
                 elevation={0}
-                className="cursor-pointer relative p-5 rounded-2xl h-fit"
+                className="group cursor-pointer p-4 rounded-2xl h-fit"
                 sx={{
-                  maxHeight: '200px',
-                  overflow: 'hidden',
                   minWidth: '200px',
                   color: 'black',
-                  bgcolor: active ? '#F0F3FF' : '#F6F7FB',
-                  transition: 'background-color 0.3s ease',
-                  '&:hover': { bgcolor: active ? '#F0F3FF' : '#EEF0FB' }
+                  bgcolor: active ? '#FFFFFF' : 'transparent',
+                  boxShadow: active ? '0 18px 40px -18px rgba(31, 31, 61, 0.28)' : 'none',
+                  transition: 'all 0.35s ease'
                 }}
               >
-                {/* Vạch màu bên trái trượt theo tab đang chọn */}
-                {active && (
-                  <motion.div
-                    layoutId="productivity-tab-bar"
-                    className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#6161FF]"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <div className={`font-semibold text-[17px] ${active ? 'text-[#6161FF]' : 'text-gray-800'}`}>
-                  {tab.label}
-                </div>
-                <div className="text-gray-600 lg:block hidden pt-1">{tab.description}</div>
-                <div className="text-gray-600 lg:hidden pt-1">{tab.desMobile}</div>
-
-                {/* Thanh tiến độ tự chuyển */}
-                {active && (
-                  <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#6161FF]/10">
-                    <motion.div
-                      key={activeIndex}
-                      className="h-full bg-[#6161FF]"
-                      initial={{ width: '0%' }}
-                      animate={{ width: '100%' }}
-                      transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
-                    />
+                <div className="flex items-start gap-4">
+                  {/* Số thứ tự: tô tím khi đang chọn */}
+                  <div
+                    className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-[14px] font-semibold transition-all duration-300 ${
+                      active
+                        ? 'bg-gradient-to-br from-[#6161FF] to-[#A25AFD] text-white shadow-[0_8px_18px_-8px_rgba(97,97,255,0.9)]'
+                        : 'bg-[#F0F3FF] text-[#8A8AA8] group-hover:text-[#6161FF]'
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, '0')}
                   </div>
-                )}
+
+                  <div className="flex-1 pt-[6px]">
+                    <div
+                      className={`text-[17px] font-semibold transition-colors duration-300 ${
+                        active ? 'text-[#1F1F3D]' : 'text-[#8A8AA8] group-hover:text-[#1F1F3D]'
+                      }`}
+                    >
+                      {tab.label}
+                    </div>
+
+                    {/* Mô tả mở ra ở tab đang chọn */}
+                    <AnimatePresence initial={false}>
+                      {active && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="text-[15px] leading-relaxed text-[#5B5B7A] pt-2 lg:block hidden">
+                            {tab.description}
+                          </div>
+                          <div className="text-[15px] text-[#5B5B7A] pt-2 lg:hidden">{tab.desMobile}</div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
               </Paper>
             )
           })}
