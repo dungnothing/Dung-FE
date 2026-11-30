@@ -121,9 +121,6 @@ export default function Footer({ isChoice }) {
         overflow: 'hidden'
       }}
     >
-      {/* Vạch gradient trên cùng */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#6161FF] via-[#C05AFD] to-[#FF9AD5]" />
-
       <div className="flex justify-center items-center">
         <div className="flex max-w-7xl gap-10 flex-col w-full" style={blurStyle}>
           <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
