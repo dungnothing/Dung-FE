@@ -2,6 +2,7 @@ import { ClickAwayListener, Paper, Divider, Button, Box } from '@mui/material'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import { ButtonStyle } from '~/styles/ButtonStyle'
 import { useRef } from 'react'
+import { motion } from 'motion/react'
 import ProductMenu from './ProductMenu'
 import SolutionMenu from './SolutionMenu'
 import ResourceMenu from './ResourceMenu'
@@ -36,13 +37,27 @@ function NavMenu({ open, onClose, introOpen, featureOpen, contactOpen, triggerRe
           flexDirection: 'column',
           gap: '16px',
           zIndex: 1200,
-          boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)'
+          borderRadius: '20px',
+          overflow: 'hidden',
+          boxShadow: '0 24px 48px -16px rgba(31, 31, 61, 0.25)',
+          animation: 'navMenuIn 0.25s ease',
+          '@keyframes navMenuIn': {
+            from: { opacity: 0, transform: 'translateX(-50%) translateY(-8px)' },
+            to: { opacity: 1, transform: 'translateX(-50%) translateY(0)' }
+          }
         }}
       >
         {/* Menu Content */}
-        {introOpen && <ProductMenu onClose={onClose} />}
-        {featureOpen && <SolutionMenu onClose={onClose} />}
-        {contactOpen && <ResourceMenu onClose={onClose} />}
+        <motion.div
+          key={introOpen ? 'intro' : featureOpen ? 'feature' : 'contact'}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {introOpen && <ProductMenu onClose={onClose} />}
+          {featureOpen && <SolutionMenu onClose={onClose} />}
+          {contactOpen && <ResourceMenu onClose={onClose} />}
+        </motion.div>
 
         {/* Bottom Action Bar */}
         <Box className="h-full bg-[#F0F3FF] flex items-center">

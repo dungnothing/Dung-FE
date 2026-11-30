@@ -50,7 +50,46 @@ function NoiPhet() {
       whileInView="visible"
       viewport={scrollViewport}
     >
-      <Box sx={{ width: 'full', px: { xs: 4, md: 10, lg: 30 } }}>
+      <Box
+        sx={{
+          width: 'full',
+          px: { xs: 4, md: 10, lg: 30 },
+          pb: 6,
+          '& .slick-dots': { bottom: '-44px' },
+          '& .slick-dots li': { width: 'auto', margin: '0 4px' },
+          '& .slick-dots li button': {
+            width: '10px',
+            height: '10px',
+            p: 0,
+            borderRadius: '99px',
+            bgcolor: '#D0D4F7',
+            transition: 'all 0.3s ease'
+          },
+          '& .slick-dots li button:before': { display: 'none' },
+          '& .slick-dots li.slick-active button': {
+            width: '28px',
+            background: 'linear-gradient(90deg, #6161FF, #C05AFD)'
+          },
+          '& .slick-prev, & .slick-next': {
+            display: { xs: 'none !important', lg: 'block !important' },
+            width: '44px',
+            height: '44px',
+            borderRadius: '99px',
+            bgcolor: '#FFFFFF',
+            boxShadow: '0 8px 24px rgba(97, 97, 255, 0.2)',
+            zIndex: 2,
+            transition: 'transform 0.2s ease'
+          },
+          '& .slick-prev:hover, & .slick-next:hover, & .slick-prev:focus, & .slick-next:focus': {
+            bgcolor: '#FFFFFF'
+          },
+          '& .slick-prev:hover, & .slick-next:hover': { transform: 'translateY(-50%) scale(1.1)' },
+          '& .slick-prev': { left: '-64px' },
+          '& .slick-next': { right: '-64px' },
+          '& .slick-prev:before, & .slick-next:before': { color: '#6161FF', fontSize: '24px', opacity: 1 },
+          '& .slick-slide > div': { px: 1, py: 2 }
+        }}
+      >
         <Slider {...settings} className="custom-slick">
           {testimonials.map((item, index) => (
             <TestimonialSlide key={index} {...item} />

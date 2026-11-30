@@ -1,11 +1,27 @@
 import { Box } from '@mui/material'
 import { useOutletContext } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { motion, useInView, animate } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import HeroSection from './sections/Hero/HeroSection'
 import FeatureCards from './sections/Features/FeatureCards'
 import ProductivitySection from './sections/Features/ProductivitySection'
 import Testimonials from './sections/Features/Testimonials'
+
+// Số đếm chạy từ 0 khi cuộn tới
+function CountUp({ to }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    const controls = animate(0, to, { duration: 2, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setValue(Math.round(v)) })
+    return () => controls.stop()
+  }, [inView, to])
+
+  return <span ref={ref}>{value.toLocaleString('en-US')}</span>
+}
 
 function MainPage() {
   const isChoice = useOutletContext()
@@ -30,12 +46,7 @@ function MainPage() {
       <HeroSection />
 
       {/* Value Proposition */}
-      <motion.div
-        variants={fadeUpVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={scrollViewport}
-      >
+      <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
         <Box
           sx={{
             width: '100%',
@@ -43,11 +54,16 @@ function MainPage() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            p: 2
+            gap: 2,
+            pt: { xs: 6, md: 10 },
+            pb: 2,
+            px: 2
           }}
         >
-          <div className="text-[54px] font-extralight text-center">Nâng cao hiệu suất công việc của bạn</div>
-          <div className="text-[20px] font-light m-w-[400px] w-full text-center ">
+          <div className="md:text-[52px] text-[34px] leading-tight font-semibold tracking-tight text-center text-[#1F1F3D]">
+            Nâng cao <span className="bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">hiệu suất</span> công việc của bạn
+          </div>
+          <div className="text-[20px] font-light text-[#5B5B7A] max-w-[560px] w-full text-center">
             Một hệ thống linh hoạt, giúp bạn làm việc nhóm hiệu quả
           </div>
         </Box>
@@ -60,14 +76,15 @@ function MainPage() {
       <ProductivitySection />
 
       {/* Social Proof */}
-      <motion.div
-        variants={fadeUpVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={scrollViewport}
-      >
-        <div className="w-full justify-center text-[20px] font-light text-center py-10 lg:px-0 px-4">
-          Được tin dùng bởi 123,456+ người dùng trên toàn thế giới
+      <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
+        <div className="w-full flex flex-col items-center gap-1 py-12 lg:px-0 px-4 text-center">
+          <div className="text-[20px] font-light text-[#5B5B7A]">
+            Được tin dùng bởi{' '}
+            <span className="font-bold text-[28px] bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">
+              <CountUp to={123456} />+
+            </span>{' '}
+            người dùng trên toàn thế giới
+          </div>
         </div>
       </motion.div>
 

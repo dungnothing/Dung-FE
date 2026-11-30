@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Button, Box } from '@mui/material'
 import NavMenu from './Navigation/NavMenu'
 import { ButtonStyle } from '~/styles/ButtonStyle'
@@ -16,6 +16,14 @@ function Header({ setIsChoice, onTopRef }) {
   const buttonRef = useRef(null)
   const buttonWrapperRef = useRef(null)
   const [activeMenu, setActiveMenu] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const handleMenuOpen = (menuType) => {
     const isSameMenu = activeMenu === menuType
@@ -47,7 +55,10 @@ function Header({ setIsChoice, onTopRef }) {
           px: { xs: 2, md: 8, lg: 10, xl: 12 },
           maxHeight: '105px',
           width: '100%',
-          backgroundColor: '#fff',
+          backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.8)' : '#fff',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          boxShadow: scrolled ? '0 6px 24px -12px rgba(31, 31, 61, 0.2)' : 'none',
+          transition: 'all 0.3s ease',
           position: 'fixed',
           zIndex: 100
         }}
@@ -123,9 +134,14 @@ function Header({ setIsChoice, onTopRef }) {
               height: { lg: '40px', xs: '34px' },
               fontSize: { lg: '14px', xs: '12px' },
               borderRadius: '999px',
-              backgroundColor: '#6161FF',
+              background: 'linear-gradient(90deg, #6161FF 0%, #8A5CFF 100%)',
+              boxShadow: '0 8px 20px -8px rgba(97, 97, 255, 0.6)',
               p: 0,
-              color: 'white'
+              color: 'white',
+              transition: 'all 0.25s ease',
+              '& .MuiButton-endIcon': { transition: 'transform 0.25s ease' },
+              '&:hover': { transform: 'translateY(-1px)', boxShadow: '0 12px 24px -8px rgba(97, 97, 255, 0.75)' },
+              '&:hover .MuiButton-endIcon': { transform: 'translateX(3px)' }
             }}
             onClick={() => navigate('/sign-up')}
           >

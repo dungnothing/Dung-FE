@@ -33,18 +33,24 @@ const tabContent = [
   }
 ]
 
+const AUTOPLAY_MS = 5000
+
 function Table() {
   const sliderRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
 
   const settings = {
     dots: false,
+    arrows: false,
     infinite: true,
-    speed: 500,
+    speed: 600,
+    fade: true,
+    autoplay: true,
+    autoplaySpeed: AUTOPLAY_MS,
+    pauseOnHover: false,
     slidesToShow: 1,
     slidesToScroll: 1,
-    beforeChange: (current, next) => setActiveIndex(next),
-    ref: sliderRef
+    beforeChange: (current, next) => setActiveIndex(next)
   }
 
   const handleTabClick = (index) => {
@@ -59,27 +65,26 @@ function Table() {
         height: 'auto',
         display: 'flex',
         flexDirection: 'column',
-        borderRadius: '16px',
         px: { xs: 4, md: 10, lg: 25 },
         py: { xs: 3, md: 6, lg: 10 },
-        gap: 4,
-        bgcolor: 'white',
+        gap: 3,
         color: 'black',
         backgroundColor: 'white',
         overflow: 'hidden'
       }}
     >
       <motion.div
-        className="text-[36px] font-medium"
+        className="md:text-[40px] text-[32px] font-semibold tracking-tight text-[#1F1F3D]"
         variants={fadeUpVariants}
         initial="hidden"
         whileInView="visible"
         viewport={scrollViewport}
       >
-        Năng suất làm việc mạnh mẽ
+        Năng suất làm việc{' '}
+        <span className="bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">mạnh mẽ</span>
       </motion.div>
       <motion.p
-        className="text-[20px] font-normal max-w-[540px]"
+        className="text-[19px] leading-relaxed font-light text-[#4B4B6B] max-w-[560px]"
         variants={fadeUpVariants}
         initial="hidden"
         whileInView="visible"
@@ -89,8 +94,8 @@ function Table() {
         của nó. Trăm hạt mưa không hạt nào rơi sai chỗ.
       </motion.p>
       <motion.div
-        className="text-[24px] flex justify-end"
-        style={{ fontFamily: 'Dancing Script', fontWeight: 'medium' }}
+        className="text-[26px] flex justify-end text-[#6161FF]"
+        style={{ fontFamily: 'Dancing Script', fontWeight: 600 }}
         variants={fadeUpVariants}
         initial="hidden"
         whileInView="visible"
@@ -102,33 +107,63 @@ function Table() {
       <Box className="flex gap-8 flex-col lg:flex-row lg:items-center">
         {/* Left Menu */}
         <motion.div
-          className="w-full lg:w-1/3 flex flex-col lg:flex-col gap-4 justify-center"
+          className="w-full lg:w-1/3 flex flex-col gap-3 justify-center"
           variants={fadeLeftVariants}
           initial="hidden"
           whileInView="visible"
           viewport={scrollViewport}
         >
-          {tabContent.map((tab, index) => (
-            <Paper
-              key={index}
-              onClick={() => handleTabClick(index)}
-              className={`cursor-pointer p-4 rounded-xl shadow transition-all border-l-4 h-fit ${
-                index === activeIndex ? 'border-cyan-500 bg-white' : 'border-transparent bg-gray-100'
-              }`}
-              sx={{
-                boxShadow: 'rgba(9, 30, 66, 0.15) 0px 0.5rem 1rem 0px',
-                maxHeight: '200px',
-                overflow: 'hidden',
-                minWidth: '200px',
-                bgcolor: 'white',
-                color: 'black'
-              }}
-            >
-              <div className="font-bold text-gray-800 ">{tab.label}</div>
-              <div className="text-gray-600 lg:block hidden">{tab.description}</div>
-              <div className="text-gray-600 lg:hidden">{tab.desMobile}</div>
-            </Paper>
-          ))}
+          {tabContent.map((tab, index) => {
+            const active = index === activeIndex
+            return (
+              <Paper
+                key={index}
+                onClick={() => handleTabClick(index)}
+                elevation={0}
+                className="cursor-pointer relative p-5 rounded-2xl h-fit"
+                sx={{
+                  maxHeight: '200px',
+                  overflow: 'hidden',
+                  minWidth: '200px',
+                  color: 'black',
+                  bgcolor: active ? '#FFFFFF' : '#F6F7FB',
+                  border: '1px solid',
+                  borderColor: active ? 'rgba(97, 97, 255, 0.25)' : 'transparent',
+                  boxShadow: active ? '0 16px 32px -12px rgba(97, 97, 255, 0.35)' : 'none',
+                  transform: active ? 'translateX(6px)' : 'none',
+                  transition: 'all 0.3s ease',
+                  '&:hover': { bgcolor: '#FFFFFF' }
+                }}
+              >
+                {/* Vạch màu bên trái trượt theo tab đang chọn */}
+                {active && (
+                  <motion.div
+                    layoutId="productivity-tab-bar"
+                    className="absolute left-0 top-0 bottom-0 w-[5px] bg-gradient-to-b from-[#6161FF] to-[#C05AFD]"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <div className={`font-semibold text-[17px] ${active ? 'text-[#6161FF]' : 'text-gray-800'}`}>
+                  {tab.label}
+                </div>
+                <div className="text-gray-600 lg:block hidden pt-1">{tab.description}</div>
+                <div className="text-gray-600 lg:hidden pt-1">{tab.desMobile}</div>
+
+                {/* Thanh tiến độ tự chuyển */}
+                {active && (
+                  <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#EEF0FF]">
+                    <motion.div
+                      key={activeIndex}
+                      className="h-full bg-[#6161FF]"
+                      initial={{ width: '0%' }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+                    />
+                  </div>
+                )}
+              </Paper>
+            )
+          })}
         </motion.div>
 
         {/* Right Slider */}
@@ -139,11 +174,20 @@ function Table() {
           whileInView="visible"
           viewport={scrollViewport}
         >
-          <Slider ref={sliderRef} {...settings}>
-            {tabContent.map((tab, index) => (
-              <img key={index} src={tab.image} alt="" className="w-full h-full rounded-xl " />
-            ))}
-          </Slider>
+          <Box
+            sx={{
+              p: { xs: 1, md: 1.5 },
+              borderRadius: '24px',
+              background: 'linear-gradient(135deg, #F0F3FF 0%, #F7EEFF 100%)',
+              boxShadow: '0 30px 60px -20px rgba(31, 31, 61, 0.25)'
+            }}
+          >
+            <Slider ref={sliderRef} {...settings}>
+              {tabContent.map((tab, index) => (
+                <img key={index} src={tab.image} alt={tab.label} className="w-full h-full rounded-2xl" />
+              ))}
+            </Slider>
+          </Box>
         </motion.div>
       </Box>
     </Box>
