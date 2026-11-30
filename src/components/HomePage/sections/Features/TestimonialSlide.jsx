@@ -13,8 +13,7 @@ function TestimonialSlide({ quote, author, title, stat, source }) {
         width: '100%',
         borderRadius: '24px',
         overflow: 'hidden',
-        border: '1px solid #ECEEFB',
-        boxShadow: '0 20px 50px -24px rgba(31, 31, 61, 0.25)'
+        boxShadow: '0 16px 40px -20px rgba(97, 97, 255, 0.3)'
       }}
     >
       {/* Trích dẫn */}

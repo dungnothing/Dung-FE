@@ -139,14 +139,15 @@ function CardArrow() {
           width: '100%',
           p: 4,
           position: 'relative',
-          '& .slick-list': { margin: '0 -10px', py: 3 },
+          '& .slick-list': { margin: '0 -10px' },
           '& .slick-slide': {
             padding: '0 10px',
             boxSizing: 'border-box',
             display: 'flex',
             justifyContent: 'center'
           },
-          '& .slick-slide > div': { display: 'flex', justifyContent: 'center' }
+          // slick centerMode ghi đè padding của .slick-list → chừa chỗ cho card nhấc lên + bóng ở đây
+          '& .slick-slide > div': { display: 'flex', justifyContent: 'center', pt: 3, pb: 6 }
         }}
       >
         <Slider ref={sliderRef} {...settings}>
@@ -212,7 +213,7 @@ function CardArrow() {
                   <AnimatePresence>
                     {hoveredCard === index && (
                       <motion.div
-                        className="absolute inset-0 flex items-center justify-center backdrop-blur-[2px]"
+                        className="absolute inset-0 flex items-center justify-center"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}

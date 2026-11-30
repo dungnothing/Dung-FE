@@ -84,10 +84,10 @@ function NoiPhet() {
             bgcolor: '#FFFFFF'
           },
           '& .slick-prev:hover, & .slick-next:hover': { transform: 'translateY(-50%) scale(1.1)' },
-          '& .slick-prev': { left: '-64px' },
-          '& .slick-next': { right: '-64px' },
+          '& .slick-prev': { left: '-40px' },
+          '& .slick-next': { right: '-40px' },
           '& .slick-prev:before, & .slick-next:before': { color: '#6161FF', fontSize: '24px', opacity: 1 },
-          '& .slick-slide > div': { px: 1, py: 2 }
+          '& .slick-slide > div': { px: 4, pt: 2, pb: 6 }
         }}
       >
         <Slider {...settings} className="custom-slick">

@@ -126,20 +126,16 @@ function Table() {
                   overflow: 'hidden',
                   minWidth: '200px',
                   color: 'black',
-                  bgcolor: active ? '#FFFFFF' : '#F6F7FB',
-                  border: '1px solid',
-                  borderColor: active ? 'rgba(97, 97, 255, 0.25)' : 'transparent',
-                  boxShadow: active ? '0 16px 32px -12px rgba(97, 97, 255, 0.35)' : 'none',
-                  transform: active ? 'translateX(6px)' : 'none',
-                  transition: 'all 0.3s ease',
-                  '&:hover': { bgcolor: '#FFFFFF' }
+                  bgcolor: active ? '#F0F3FF' : '#F6F7FB',
+                  transition: 'background-color 0.3s ease',
+                  '&:hover': { bgcolor: active ? '#F0F3FF' : '#EEF0FB' }
                 }}
               >
                 {/* Vạch màu bên trái trượt theo tab đang chọn */}
                 {active && (
                   <motion.div
                     layoutId="productivity-tab-bar"
-                    className="absolute left-0 top-0 bottom-0 w-[5px] bg-gradient-to-b from-[#6161FF] to-[#C05AFD]"
+                    className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#6161FF]"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -151,7 +147,7 @@ function Table() {
 
                 {/* Thanh tiến độ tự chuyển */}
                 {active && (
-                  <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#EEF0FF]">
+                  <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#6161FF]/10">
                     <motion.div
                       key={activeIndex}
                       className="h-full bg-[#6161FF]"
