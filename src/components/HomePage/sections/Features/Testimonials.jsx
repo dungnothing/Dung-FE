@@ -5,6 +5,7 @@ import TestimonialSlide from './TestimonialSlide'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
+import { gutter } from '~/components/HomePage/layout/gutter'
 
 const testimonials = [
   {
@@ -53,7 +54,7 @@ function NoiPhet() {
       <Box
         sx={{
           width: 'full',
-          px: { xs: 4, md: 10, lg: 30 },
+          px: { xs: 4, md: 10, lg: gutter(240, 1080) },
           pb: 6,
           '& .slick-dots': { bottom: '-44px' },
           '& .slick-dots li': { width: 'auto', margin: '0 4px' },

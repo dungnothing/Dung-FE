@@ -10,6 +10,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { fadeUpVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
+import { gutter } from '~/components/HomePage/layout/gutter'
 
 const cardData = [
   {
@@ -138,6 +139,8 @@ function CardArrow() {
         sx={{
           width: '100%',
           p: 4,
+          // Băng thẻ tràn rộng nhưng dừng ở 1600px trên màn siêu rộng
+          px: { lg: gutter(32, 1600) },
           position: 'relative',
           '& .slick-list': { margin: '0 -10px' },
           '& .slick-slide': {
@@ -265,7 +268,7 @@ function CardArrow() {
             position: 'absolute',
             top: 0,
             bottom: 0,
-            left: 0,
+            left: { xs: 0, lg: gutter(0, 1600) },
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -283,7 +286,7 @@ function CardArrow() {
             position: 'absolute',
             top: 0,
             bottom: 0,
-            right: 0,
+            right: { xs: 0, lg: gutter(0, 1600) },
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

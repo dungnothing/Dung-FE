@@ -11,6 +11,7 @@ import LockIcon from '@mui/icons-material/Lock'
 import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { DashboardVisual } from './PlatformVisuals'
 import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
+import { gutter } from '~/components/HomePage/layout/gutter'
 
 const features = [
   { icon: <WidgetsIcon />, title: 'Widget kéo thả', text: 'Tự sắp xếp biểu đồ, bảng số liệu và danh sách theo cách bạn muốn.' },
@@ -40,6 +41,7 @@ function DashboardPage() {
           background: 'linear-gradient(180deg, #F0F3FF 0%, #F7F5FF 100%)',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
+          mx: { lg: gutter(32) },
           px: { xs: 3, md: 6 },
           pt: { xs: 8, md: 12 },
           pb: { xs: 20, md: 32 },
@@ -96,7 +98,7 @@ function DashboardPage() {
       </Box>
 
       {/* Cửa sổ dashboard đè lên mép hero */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, mt: { xs: -16, md: -26 }, position: 'relative' }}>
+      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, mt: { xs: -16, md: -26 }, position: 'relative' }}>
         <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease }}>
           <Box
             sx={{
@@ -123,7 +125,7 @@ function DashboardPage() {
       </Box>
 
       {/* Lưới tính năng */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, py: { xs: 8, md: 12 } }}>
+      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 8, md: 12 } }}>
         <motion.div
           className="text-center md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D] pb-10"
           variants={fadeUpVariants}
@@ -134,7 +136,7 @@ function DashboardPage() {
           Mọi thứ bạn cần để <span className={gradientText}>nắm số liệu</span>
         </motion.div>
         <motion.div
-          className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto"
+          className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto"
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
@@ -166,7 +168,7 @@ function DashboardPage() {
       </Box>
 
       {/* CTA tím: chữ trái, số phải */}
-      <Box sx={{ px: { xs: 2, md: 4 } }}>
+      <Box sx={{ px: { xs: 2, md: 4, lg: gutter(32) } }}>
         <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
           <Box
             sx={{

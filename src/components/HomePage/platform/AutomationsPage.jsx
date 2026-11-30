@@ -11,6 +11,7 @@ import LibraryBooksIcon from '@mui/icons-material/LibraryBooks'
 import { fadeUpVariants, fadeRightVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { RecipeCard, TemplatesCard } from './PlatformVisuals'
 import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
+import { gutter } from '~/components/HomePage/layout/gutter'
 
 const steps = [
   { title: 'Chọn điều kiện', text: 'Thẻ đổi cột, tới hạn, có bình luận mới hay đến một giờ cố định.' },
@@ -47,6 +48,7 @@ function AutomationsPage() {
           border: '1px solid #E6E8FA',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
+          mx: { lg: gutter(32) },
           px: { xs: 3, md: 6, lg: 10 },
           py: { xs: 8, md: 12 },
           display: 'flex',
@@ -116,7 +118,7 @@ function AutomationsPage() {
       </Box>
 
       {/* 3 bước, nối bằng đường kẻ */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, py: { xs: 8, md: 12 } }}>
+      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, py: { xs: 8, md: 12 } }}>
         <motion.div
           className="text-center md:text-[36px] text-[28px] font-semibold tracking-tight text-[#1F1F3D] pb-12"
           variants={fadeUpVariants}
@@ -153,8 +155,8 @@ function AutomationsPage() {
       </Box>
 
       {/* Mẫu dùng ngay + tính năng */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, pb: { xs: 8, md: 12 } }}>
-        <Box className="grid gap-8 grid-cols-1 lg:grid-cols-2 max-w-[1200px] mx-auto items-stretch">
+      <Box sx={{ px: { xs: 2, md: 6, lg: gutter(96) }, pb: { xs: 8, md: 12 } }}>
+        <Box className="grid gap-8 grid-cols-1 lg:grid-cols-2 max-w-7xl mx-auto items-stretch">
           <TemplatesCard />
           <motion.div
             className="grid gap-3 grid-cols-1 sm:grid-cols-2"
@@ -182,7 +184,7 @@ function AutomationsPage() {
       </Box>
 
       {/* CTA tối */}
-      <Box sx={{ px: { xs: 2, md: 4 } }}>
+      <Box sx={{ px: { xs: 2, md: 4, lg: gutter(32) } }}>
         <motion.div variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={scrollViewport}>
           <Box
             sx={{
