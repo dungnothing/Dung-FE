@@ -5,7 +5,10 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import BoltIcon from '@mui/icons-material/Bolt'
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive'
 import DriveFileMoveIcon from '@mui/icons-material/DriveFileMove'
-import TrendingUpIcon from '@mui/icons-material/TrendingUp'
+import FolderOpenIcon from '@mui/icons-material/FolderOpen'
+import TaskAltIcon from '@mui/icons-material/TaskAlt'
+import ScheduleIcon from '@mui/icons-material/Schedule'
+import GroupIcon from '@mui/icons-material/Group'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -38,10 +41,10 @@ function CountUp({ to, suffix = '' }) {
 /* ================= Bảng điều khiển ================= */
 
 const stats = [
-  { label: 'Dự án đang chạy', value: 24, color: '#6161FF' },
-  { label: 'Việc đã hoàn thành', value: 1284, color: '#00CA72' },
-  { label: 'Đúng hạn', value: 92, suffix: '%', color: '#FF9F1C' },
-  { label: 'Thành viên', value: 58, color: '#FF596D' }
+  { label: 'Dự án đang chạy', value: 24, icon: <FolderOpenIcon sx={{ fontSize: 18 }} /> },
+  { label: 'Việc đã hoàn thành', value: 1284, icon: <TaskAltIcon sx={{ fontSize: 18 }} /> },
+  { label: 'Đúng hạn', value: 92, suffix: '%', icon: <ScheduleIcon sx={{ fontSize: 18 }} /> },
+  { label: 'Thành viên', value: 58, icon: <GroupIcon sx={{ fontSize: 18 }} /> }
 ]
 
 const weekBars = [
@@ -55,10 +58,10 @@ const weekBars = [
 ]
 
 const teams = [
-  { name: 'Thiết kế', progress: 82, color: '#24C4E6' },
-  { name: 'Phát triển', progress: 64, color: '#6161FF' },
-  { name: 'Marketing', progress: 48, color: '#FF596D' },
-  { name: 'Nhân sự', progress: 91, color: '#00CA72' }
+  { name: 'Thiết kế', progress: 82 },
+  { name: 'Phát triển', progress: 64 },
+  { name: 'Marketing', progress: 48 },
+  { name: 'Nhân sự', progress: 91 }
 ]
 
 export function DashboardVisual() {
@@ -78,11 +81,8 @@ export function DashboardVisual() {
             <Box sx={cardSx}>
               <div className="flex items-center justify-between">
                 <div className="text-[14px] text-[#5B5B7A]">{stat.label}</div>
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: `${stat.color}1A`, color: stat.color }}
-                >
-                  <TrendingUpIcon sx={{ fontSize: 18 }} />
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F0F3FF] text-[#6161FF]">
+                  {stat.icon}
                 </div>
               </div>
               <div className="text-[32px] font-bold text-[#1F1F3D] pt-2">
@@ -107,7 +107,7 @@ export function DashboardVisual() {
             {weekBars.map((bar, i) => (
               <div key={bar.day} className="flex-1 h-full flex flex-col items-center justify-end gap-2">
                 <motion.div
-                  className="w-full max-w-[44px] rounded-t-xl bg-gradient-to-t from-[#6161FF] to-[#A25AFD]"
+                  className="w-full max-w-[44px] rounded-t-xl bg-gradient-to-t from-[#6161FF] to-[#8A5CFF]"
                   initial={{ height: 0 }}
                   whileInView={{ height: `${bar.value}%` }}
                   viewport={{ once: true }}
@@ -138,8 +138,7 @@ export function DashboardVisual() {
                 </div>
                 <div className="h-2 rounded-full bg-[#F0F3FF] overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full"
-                    style={{ backgroundColor: team.color }}
+                    className="h-full rounded-full bg-gradient-to-r from-[#6161FF] to-[#8A5CFF]"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${team.progress}%` }}
                     viewport={{ once: true }}
@@ -193,7 +192,7 @@ export function IntegrationsVisual() {
             {category === item && (
               <motion.span
                 layoutId="integration-filter"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6161FF] to-[#A25AFD]"
+                className="absolute inset-0 rounded-full bg-[#6161FF]"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
             )}
@@ -228,8 +227,8 @@ export function IntegrationsVisual() {
                 }}
               >
                 <div
-                  className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-white text-[18px] font-bold"
-                  style={{ backgroundColor: app.color }}
+                  className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-[18px] font-bold"
+                  style={{ backgroundColor: `${app.color}14`, color: app.color }}
                 >
                   {app.name.charAt(0)}
                 </div>
@@ -250,9 +249,9 @@ export function IntegrationsVisual() {
 /* ================= Tự động hóa ================= */
 
 const recipeSteps = [
-  { tag: 'Khi', text: 'Thẻ được chuyển sang cột “Hoàn thành”', icon: <BoltIcon />, color: '#FF9F1C' },
-  { tag: 'Thì', text: 'Gửi thông báo cho người tạo thẻ', icon: <NotificationsActiveIcon />, color: '#6161FF' },
-  { tag: 'Và', text: 'Chuyển thẻ vào bảng “Lưu trữ” sau 7 ngày', icon: <DriveFileMoveIcon />, color: '#00CA72' }
+  { tag: 'Khi', text: 'Thẻ được chuyển sang cột “Hoàn thành”', icon: <BoltIcon />, color: '#6161FF' },
+  { tag: 'Thì', text: 'Gửi thông báo cho người tạo thẻ', icon: <NotificationsActiveIcon />, color: '#6F5EFF' },
+  { tag: 'Và', text: 'Chuyển thẻ vào bảng “Lưu trữ” sau 7 ngày', icon: <DriveFileMoveIcon />, color: '#8A5CFF' }
 ]
 
 const automationTemplates = [
@@ -266,7 +265,7 @@ const automationTemplates = [
 
 export function RecipeCard() {
   return (
-    <Box sx={{ ...cardSx, p: { xs: 3, md: 4 }, boxShadow: '0 30px 80px -20px rgba(97, 97, 255, 0.55)' }}>
+    <Box sx={{ ...cardSx, p: { xs: 3, md: 4 }, boxShadow: '0 30px 70px -30px rgba(97, 97, 255, 0.45)' }}>
       <div className="flex items-center justify-between pb-6">
         <div className="text-[16px] font-semibold text-[#1F1F3D]">Công thức tự động</div>
         <div className="flex items-center gap-2 text-[13px] font-semibold text-[#00CA72]">
@@ -401,7 +400,7 @@ export function OrbitVisual() {
 
       {/* Lõi Wednesday */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-[28px] bg-gradient-to-br from-[#6161FF] to-[#C05AFD] flex items-center justify-center text-white text-[44px] font-bold"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-[28px] bg-gradient-to-br from-[#6161FF] to-[#8A5CFF] flex items-center justify-center text-white text-[44px] font-bold"
         animate={{
           boxShadow: [
             '0 0 0 0 rgba(97, 97, 255, 0.45)',

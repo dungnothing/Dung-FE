@@ -10,7 +10,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy'
 import LibraryBooksIcon from '@mui/icons-material/LibraryBooks'
 import { fadeUpVariants, fadeRightVariants, staggerContainerVariants, staggerItemVariants, scrollViewport } from '~/helpers/hooks/useScrollAnimation'
 import { RecipeCard, TemplatesCard } from './PlatformVisuals'
-import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, CONSULT_URL } from './PlatformShared'
+import { PageShell, Badge, PrimaryButton, SecondaryButton, ease, gradientText, CONSULT_URL } from './PlatformShared'
 
 const steps = [
   { title: 'Chọn điều kiện', text: 'Thẻ đổi cột, tới hạn, có bình luận mới hay đến một giờ cố định.' },
@@ -43,7 +43,8 @@ function AutomationsPage() {
         sx={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(160deg, #0F1030 0%, #1E1B4B 60%, #2A1758 100%)',
+          background: 'linear-gradient(135deg, #F5F6FF 0%, #ECEBFF 100%)',
+          border: '1px solid #E6E8FA',
           borderRadius: '28px',
           m: { xs: 2, md: 4 },
           px: { xs: 3, md: 6, lg: 10 },
@@ -55,32 +56,32 @@ function AutomationsPage() {
         }}
       >
         {/* Lưới chấm + quầng sáng */}
-        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(rgba(255,255,255,0.25)_1px,transparent_1px)] [background-size:24px_24px]" />
+        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(rgba(97,97,255,0.25)_1px,transparent_1px)] [background-size:24px_24px]" />
         <motion.div
-          className="absolute w-[420px] h-[420px] rounded-full bg-[#6161FF] blur-[120px] opacity-40 -top-32 right-10 pointer-events-none"
+          className="absolute w-[420px] h-[420px] rounded-full bg-[#A5A5FF] blur-[120px] opacity-40 -top-32 right-10 pointer-events-none"
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         />
 
         <div className="relative flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            <Badge dark icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}>
+            <Badge icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}>
               Tự động hóa
             </Badge>
           </motion.div>
 
           <motion.div
-            className="md:text-[60px] text-[36px] leading-[1.1] font-semibold tracking-tight text-white"
+            className="md:text-[60px] text-[36px] leading-[1.1] font-semibold tracking-tight text-[#1F1F3D]"
             initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
           >
             Để việc lặp lại{' '}
-            <span className="bg-gradient-to-r from-[#A5A5FF] to-[#FF9AD5] bg-clip-text text-transparent">tự chạy</span>
+            <span className={gradientText}>tự chạy</span>
           </motion.div>
 
           <motion.div
-            className="text-[18px] leading-relaxed font-light text-white/70 max-w-[520px]"
+            className="text-[18px] leading-relaxed font-light text-[#4B4B6B] max-w-[520px]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease }}
@@ -96,7 +97,7 @@ function AutomationsPage() {
             transition={{ duration: 0.6, delay: 0.45, ease }}
           >
             <PrimaryButton onClick={() => navigate('/sign-up')}>Tạo quy tắc đầu tiên</PrimaryButton>
-            <SecondaryButton dark onClick={() => window.open(CONSULT_URL, '_blank')}>
+            <SecondaryButton onClick={() => window.open(CONSULT_URL, '_blank')}>
               Cần tư vấn
             </SecondaryButton>
           </motion.div>
@@ -133,7 +134,7 @@ function AutomationsPage() {
           viewport={scrollViewport}
         >
           <motion.div
-            className="hidden md:block absolute top-7 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-[#6161FF] to-[#C05AFD] origin-left"
+            className="hidden md:block absolute top-7 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-[#6161FF] to-[#8A5CFF] origin-left"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
@@ -165,13 +166,13 @@ function AutomationsPage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="group rounded-2xl p-5 bg-[#F6F7FB] transition-all duration-300 hover:bg-[#1E1B4B]"
+                className="group rounded-2xl p-5 bg-[#F6F7FB] transition-all duration-300 hover:bg-white hover:shadow-[0_20px_40px_-20px_rgba(31,31,61,0.3)] hover:-translate-y-1"
               >
-                <div className="text-[#6161FF] transition-colors duration-300 group-hover:text-[#A5A5FF]">{feature.icon}</div>
-                <div className="text-[16px] font-semibold text-[#1F1F3D] pt-2 transition-colors duration-300 group-hover:text-white">
+                <div className="text-[#6161FF] transition-colors duration-300">{feature.icon}</div>
+                <div className="text-[16px] font-semibold text-[#1F1F3D] pt-2">
                   {feature.title}
                 </div>
-                <div className="text-[14px] text-[#5B5B7A] pt-1 transition-colors duration-300 group-hover:text-white/70">
+                <div className="text-[14px] text-[#5B5B7A] pt-1">
                   {feature.text}
                 </div>
               </div>
@@ -188,10 +189,11 @@ function AutomationsPage() {
               position: 'relative',
               overflow: 'hidden',
               borderRadius: '28px',
-              background: 'linear-gradient(160deg, #0F1030 0%, #2A1758 100%)',
+              background: '#F5F6FF',
+              border: '1px solid #E6E8FA',
               px: { xs: 3, md: 8 },
               py: { xs: 6, md: 8 },
-              color: 'white',
+              color: '#1F1F3D',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -199,22 +201,20 @@ function AutomationsPage() {
               textAlign: 'center'
             }}
           >
-            <div className="absolute w-[360px] h-[360px] rounded-full bg-[#C05AFD] blur-[120px] opacity-30 -bottom-40 left-1/2 -translate-x-1/2" />
+            <div className="absolute w-[360px] h-[360px] rounded-full bg-[#A5A5FF] blur-[120px] opacity-30 -bottom-40 left-1/2 -translate-x-1/2" />
             <div className="relative flex flex-wrap justify-center gap-x-12 gap-y-4">
               {numbers.map((item) => (
                 <div key={item.label}>
-                  <div className="text-[36px] font-bold bg-gradient-to-r from-[#A5A5FF] to-[#FF9AD5] bg-clip-text text-transparent">
+                  <div className={`text-[36px] font-bold ${gradientText}`}>
                     {item.value}
                   </div>
-                  <div className="text-[14px] text-white/60">{item.label}</div>
+                  <div className="text-[14px] text-[#5B5B7A]">{item.label}</div>
                 </div>
               ))}
             </div>
             <div className="relative md:text-[32px] text-[24px] font-semibold">Thời gian của bạn đáng giá hơn việc lặp lại</div>
             <motion.div className="relative" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
-              <PrimaryButton white onClick={() => navigate('/sign-up')}>
-                Đăng ký ngay
-              </PrimaryButton>
+              <PrimaryButton onClick={() => navigate('/sign-up')}>Đăng ký ngay</PrimaryButton>
             </motion.div>
           </Box>
         </motion.div>

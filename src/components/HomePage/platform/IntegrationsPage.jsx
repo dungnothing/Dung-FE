@@ -32,7 +32,9 @@ function IntegrationsPage() {
         sx={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'radial-gradient(circle at 75% 50%, #EEF0FF 0%, #FFFFFF 60%)',
+          background: 'linear-gradient(180deg, #F5F6FF 0%, #FFFFFF 100%)',
+          border: '1px solid #ECEEFB',
+          borderRadius: '28px',
           m: { xs: 2, md: 4 },
           px: { xs: 2, md: 6, lg: 10 },
           py: { xs: 6, md: 10 },
@@ -156,7 +158,7 @@ function IntegrationsPage() {
         >
           {features.map((feature) => (
             <motion.div key={feature.title} variants={staggerItemVariants} className="group flex gap-4">
-              <div className="w-8 h-8 shrink-0 rounded-full bg-[#00CA72]/10 text-[#00CA72] flex items-center justify-center transition-all duration-300 group-hover:bg-[#00CA72] group-hover:text-white">
+              <div className="w-8 h-8 shrink-0 rounded-full bg-[#F0F3FF] text-[#6161FF] flex items-center justify-center transition-all duration-300 group-hover:bg-[#6161FF] group-hover:text-white">
                 <CheckIcon sx={{ fontSize: 18 }} />
               </div>
               <div>
@@ -174,8 +176,8 @@ function IntegrationsPage() {
           <Box
             sx={{
               borderRadius: '28px',
-              border: '2px dashed rgba(97, 97, 255, 0.3)',
-              background: 'linear-gradient(135deg, #F0F3FF 0%, #F7EEFF 100%)',
+              border: '1px solid #E6E8FA',
+              background: '#F5F6FF',
               px: { xs: 3, md: 8 },
               py: { xs: 6, md: 8 },
               display: 'flex',

@@ -1,7 +1,6 @@
 import { Box } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'motion/react'
-import { useRef } from 'react'
+import { motion } from 'motion/react'
 import DashboardIcon from '@mui/icons-material/Dashboard'
 import WidgetsIcon from '@mui/icons-material/Widgets'
 import QueryStatsIcon from '@mui/icons-material/QueryStats'
@@ -30,11 +29,6 @@ const numbers = [
 
 function DashboardPage() {
   const navigate = useNavigate()
-  const windowRef = useRef(null)
-  // Khung dashboard nghiêng 3D rồi dựng thẳng khi cuộn tới
-  const { scrollYProgress } = useScroll({ target: windowRef, offset: ['start end', 'center center'] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1])
 
   return (
     <PageShell slug="dashboard">
@@ -62,7 +56,7 @@ function DashboardPage() {
           transition={{ duration: 12, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute w-[280px] h-[280px] rounded-full bg-[#7DE2FF] blur-3xl opacity-40 top-10 -right-16 pointer-events-none"
+          className="absolute w-[280px] h-[280px] rounded-full bg-[#B9A8FF] blur-3xl opacity-40 top-10 -right-16 pointer-events-none"
           animate={{ x: [0, -40, 20], y: [0, 20, -20] }}
           transition={{ duration: 14, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
         />
@@ -102,8 +96,8 @@ function DashboardPage() {
       </Box>
 
       {/* Cửa sổ dashboard đè lên mép hero */}
-      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, mt: { xs: -16, md: -26 }, perspective: '1400px' }}>
-        <motion.div ref={windowRef} style={{ rotateX, scale, transformOrigin: 'center top' }}>
+      <Box sx={{ px: { xs: 2, md: 6, lg: 12 }, mt: { xs: -16, md: -26 }, position: 'relative' }}>
+        <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease }}>
           <Box
             sx={{
               maxWidth: '1200px',
@@ -179,7 +173,7 @@ function DashboardPage() {
               position: 'relative',
               overflow: 'hidden',
               borderRadius: '28px',
-              background: 'linear-gradient(135deg, #6161FF 0%, #8A5CFF 55%, #C05AFD 100%)',
+              background: 'linear-gradient(135deg, #5B5BF0 0%, #7C5CFF 100%)',
               px: { xs: 3, md: 8 },
               py: { xs: 6, md: 8 },
               color: 'white',

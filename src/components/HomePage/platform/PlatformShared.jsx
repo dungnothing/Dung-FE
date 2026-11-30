@@ -5,7 +5,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 
 export const ease = [0.22, 1, 0.36, 1]
 export const CONSULT_URL = 'https://web.facebook.com/dungvhtb'
-export const gradientText = 'bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent'
+export const gradientText = 'bg-gradient-to-r from-[#6161FF] to-[#8A5CFF] bg-clip-text text-transparent'
 
 // Khung chung: chừa chỗ cho header, làm mờ khi menu mở, cuộn lên đầu khi đổi trang
 export function PageShell({ slug, children }) {
