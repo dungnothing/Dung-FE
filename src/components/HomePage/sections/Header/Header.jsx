@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import { useState, useRef, useEffect } from 'react'
 import { Button, Box } from '@mui/material'
@@ -19,6 +19,7 @@ const navButtonSx = (active) => ({
 
 function Header({ setIsChoice, onTopRef }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [introOpen, setIntroOpen] = useState(false)
   const [featureOpen, setFeatureOpen] = useState(false)
@@ -50,6 +51,11 @@ function Header({ setIsChoice, onTopRef }) {
     setActiveMenu(null)
     setIsChoice(false)
   }
+
+  // Chuyển trang từ bất kỳ mục nào trong menu thì đóng menu
+  useEffect(() => {
+    handleClose()
+  }, [pathname])
 
   return (
     <Box sx={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
