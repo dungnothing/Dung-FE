@@ -70,7 +70,6 @@ function IntegrationsPage() {
           >
             Kết nối mọi công cụ <span className={gradientText}>bạn đang dùng</span>
           </motion.div>
-
           <motion.div
             className="text-[18px] leading-relaxed font-light text-[#4B4B6B]"
             initial={{ opacity: 0, x: -30 }}
