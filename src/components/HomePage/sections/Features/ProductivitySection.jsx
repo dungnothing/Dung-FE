@@ -1,6 +1,10 @@
 import { Box, Paper } from '@mui/material'
 import { motion, AnimatePresence } from 'motion/react'
 import { useRef, useState } from 'react'
+import MoveToInboxIcon from '@mui/icons-material/MoveToInbox'
+import ViewKanbanIcon from '@mui/icons-material/ViewKanban'
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
@@ -16,21 +20,27 @@ const tabContent = [
     description:
       'Khi bạn nghĩ đến điều gì đó, nó sẽ nằm trong Hộp thư đến của bạn. Ghi lại những việc cần làm của bạn mọi lúc, mọi nơi.',
     desMobile: 'Ghi chú mọi ý tưởng tiện dụng',
-    image: box
+    image: box,
+    icon: <MoveToInboxIcon sx={{ fontSize: 20 }} />,
+    color: '#6161FF'
   },
   {
     label: 'Bảng',
     description:
       'Danh sách việc cần làm của bạn có thể dài, nhưng có thể quản lý được! Theo dõi mọi thứ từ "việc cần làm để giải quyết" đến "nhiệm vụ đã hoàn thành!"',
     desMobile: 'Quản lý danh sách hiệu quả',
-    image: table
+    image: table,
+    icon: <ViewKanbanIcon sx={{ fontSize: 20 }} />,
+    color: '#1FB5D8'
   },
   {
     label: 'Người lập kế hoạch',
     description:
       'Kéo, thả, hoàn thành. Ghi các nhiệm vụ quan trọng nhất vào lịch và dành thời gian cho những việc thực sự quan trọng.',
     desMobile: 'Dành thời gian cho những việc quan trọng',
-    image: planner
+    image: planner,
+    icon: <CalendarMonthIcon sx={{ fontSize: 20 }} />,
+    color: '#00B36B'
   }
 ]
 
@@ -82,7 +92,7 @@ function Table() {
         viewport={scrollViewport}
       >
         Năng suất làm việc{' '}
-        <span className="bg-gradient-to-r from-[#6161FF] to-[#C05AFD] bg-clip-text text-transparent">mạnh mẽ</span>
+        <span className="bg-gradient-to-r from-[#6161FF] to-[#8A5CFF] bg-clip-text text-transparent">mạnh mẽ</span>
       </motion.div>
       <motion.p
         className="text-[19px] leading-relaxed font-light text-[#4B4B6B] max-w-[560px]"
@@ -108,7 +118,7 @@ function Table() {
       <Box className="flex gap-8 flex-col lg:flex-row lg:items-center">
         {/* Left Menu */}
         <motion.div
-          className="w-full lg:w-1/3 flex flex-col gap-2 justify-center"
+          className="w-full lg:w-1/3 flex flex-col gap-3 justify-center"
           variants={fadeLeftVariants}
           initial="hidden"
           whileInView="visible"
@@ -121,34 +131,40 @@ function Table() {
                 key={index}
                 onClick={() => handleTabClick(index)}
                 elevation={0}
-                className="group cursor-pointer p-4 rounded-2xl h-fit"
+                className="group cursor-pointer p-4 h-fit"
                 sx={{
                   minWidth: '200px',
+                  borderRadius: '16px',
                   color: 'black',
-                  bgcolor: active ? '#FFFFFF' : 'transparent',
-                  boxShadow: active ? '0 18px 40px -18px rgba(31, 31, 61, 0.28)' : 'none',
-                  transition: 'all 0.35s ease'
+                  bgcolor: active ? '#FFFFFF' : '#F7F8FC',
+                  border: '1.5px solid',
+                  borderColor: active ? `${tab.color}66` : '#ECEEFB',
+                  boxShadow: active ? `0 18px 36px -20px ${tab.color}` : 'none',
+                  transition: 'all 0.3s ease',
+                  '&:hover': active ? {} : { bgcolor: '#FFFFFF', borderColor: `${tab.color}40` }
                 }}
               >
                 <div className="flex items-start gap-4">
-                  {/* Số thứ tự: tô tím khi đang chọn */}
+                  {/* Icon của tab: tô đặc khi đang chọn */}
                   <div
-                    className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-[14px] font-semibold transition-all duration-300 ${
-                      active
-                        ? 'bg-gradient-to-br from-[#6161FF] to-[#A25AFD] text-white shadow-[0_8px_18px_-8px_rgba(97,97,255,0.9)]'
-                        : 'bg-[#F0F3FF] text-[#8A8AA8] group-hover:text-[#6161FF]'
-                    }`}
+                    className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-all duration-300"
+                    style={{
+                      backgroundColor: active ? tab.color : `${tab.color}1A`,
+                      color: active ? '#FFFFFF' : tab.color
+                    }}
                   >
-                    {String(index + 1).padStart(2, '0')}
+                    {tab.icon}
                   </div>
 
-                  <div className="flex-1 pt-[6px]">
-                    <div
-                      className={`text-[17px] font-semibold transition-colors duration-300 ${
-                        active ? 'text-[#1F1F3D]' : 'text-[#8A8AA8] group-hover:text-[#1F1F3D]'
-                      }`}
-                    >
-                      {tab.label}
+                  <div className="flex-1 pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[17px] font-semibold text-[#1F1F3D]">{tab.label}</div>
+                      {!active && (
+                        <ChevronRightIcon
+                          sx={{ fontSize: 20, color: '#A5A8C8', transition: 'transform 0.3s ease' }}
+                          className="group-hover:translate-x-1"
+                        />
+                      )}
                     </div>
 
                     {/* Mô tả mở ra ở tab đang chọn */}
